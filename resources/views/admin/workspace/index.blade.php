@@ -5,7 +5,7 @@
 
 @php
     $descriptions = [
-        'users' => 'Kelola akun, status akses, dan peran pengguna SIM-KENDALI.',
+        'users' => 'Kelola akun, status akses, dan peran pengguna SIKOM.',
         'employees' => 'Kelola data pegawai dan hubungkan pegawai dengan akun akses.',
         'master-data' => 'Kelola katalog referensi yang digunakan pada rencana kerja dan administrasi.',
         'budgets' => 'Atur pagu awal serta pantau dana terikat, realisasi, dan sisa anggaran.',
@@ -156,7 +156,7 @@
         <section class="sim-card max-w-4xl p-5 sm:p-6">
             <div class="mb-5 border-b border-slate-100 pb-4">
                 <h2 class="text-base font-semibold text-slate-800">Identitas aplikasi</h2>
-                <p class="mt-1 text-xs text-slate-500">Informasi ini digunakan sebagai konfigurasi dasar SIM-KENDALI.</p>
+                <p class="mt-1 text-xs text-slate-500">Informasi ini digunakan sebagai konfigurasi dasar SIKOM.</p>
             </div>
             <form method="POST" action="{{ route('admin.settings.update') }}" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 @csrf

@@ -14,7 +14,7 @@
             {{ $rencanaKerja->status_dokumen === 'draft' ? 'Draft Rencana Kerja Tersimpan' : 'Rencana Kerja Berhasil Diajukan' }}
         </h1>
         <p class="mt-2 text-xs leading-relaxed text-slate-500">
-            Data telah tersimpan di basis data SIM-KENDALI INFOKOM.
+            Data telah tersimpan di basis data SIKOM.
             @if($rencanaKerja->nominal_komitmen > 0)
                 Estimasi anggaran sebesar <strong>Rp{{ number_format((float)$rencanaKerja->nominal_komitmen, 0, ',', '.') }}</strong> telah tercatat sebagai dana terikat/komitmen.
             @endif

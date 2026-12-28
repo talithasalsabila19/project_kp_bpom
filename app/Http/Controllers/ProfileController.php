@@ -25,14 +25,13 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email,' . $user->id],
             'telepon' => ['nullable', 'string', 'max:30'],
-            'jabatan' => ['nullable', 'string', 'max:150'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Email dinas wajib diisi.',
             'email.unique' => 'Email dinas sudah digunakan akun lain.',
         ]);
 
-        $lama = $user->only(['name', 'email', 'telepon', 'jabatan']);
+        $lama = $user->only(['name', 'email', 'telepon']);
         // NIP, kode_pegawai, role_id, dan username tidak boleh diubah bebas oleh pengguna
         $user->update($validated);
 

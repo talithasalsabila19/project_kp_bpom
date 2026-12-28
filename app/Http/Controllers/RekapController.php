@@ -9,7 +9,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -24,14 +23,13 @@ class RekapController extends Controller
     {
         $user = $request->user()->load('subKegiatan');
         $tahun = (int) $request->get('tahun', Carbon::today()->year);
-        $periode = $request->get('periode', 'tahunan'); // tw1, tw2, tw3, tw4, tahunan
-
-        $twMap = [
-            'tw1' => [1, 'Triwulan I (Januari–Maret)'],
-            'tw2' => [2, 'Triwulan II (April–Juni)'],
-            'tw3' => [3, 'Triwulan III (Juli–September)'],
-            'tw4' => [4, 'Triwulan IV (Oktober–Desember)'],
-        ];
+        $periode = $request->get('periode', 'tahunan');
+        $minggu = max(1, min(53, (int) $request->get('minggu', Carbon::today()->isoWeek())));
+        $bulan = max(1, min(12, (int) $request->get('bulan', Carbon::today()->month)));
+        $triwulan = max(1, min(4, (int) $request->get('triwulan', 1)));
+        if (! in_array($periode, ['mingguan', 'bulanan', 'triwulanan', 'tahunan'], true)) {
+            $periode = 'tahunan';
+        }
 
         $rencanaQuery = RencanaKerja::with(['subKegiatan', 'indikatorPk', 'user'])
             ->where('user_id', $user->id)
@@ -51,42 +49,34 @@ class RekapController extends Controller
                     ->orWhereHas('dinasLuar.personelLinks', fn ($sub) => $sub->where('user_id', $user->id));
             });
 
-        if (isset($twMap[$periode])) {
-            $twNum = $twMap[$periode][0];
-            $labelPeriode = $twMap[$periode][1] . " {$tahun}";
-            $startMonth = ($twNum - 1) * 3 + 1;
-            $endMonth = $startMonth + 2;
-
-            // Kegiatan belum selesai tetap terlihat, tidak otomatis dianggap selesai
-            $rencanaQuery->where(function ($q) use ($twNum) {
-                $q->where('triwulan', $twNum)
-                    ->orWhere('status_progres', '!=', 'selesai');
-            });
-            $dinasQuery->whereBetween(DB::raw('EXTRACT(MONTH FROM tanggal_berangkat)'), [$startMonth, $endMonth]);
-            $spjQuery->whereHas('dinasLuar', fn ($q) => $q->whereBetween(DB::raw('EXTRACT(MONTH FROM tanggal_berangkat)'), [$startMonth, $endMonth]));
-        } else {
-            $labelPeriode = "Rekap Tahunan {$tahun}";
+        if ($periode === 'mingguan') {
+            $start = Carbon::now()->setISODate($tahun, $minggu, 1)->startOfDay();
+            $end = $start->copy()->addDays(6)->endOfDay();
+            $labelPeriode = "Minggu ke-{$minggu} ({$start->format('d/m')}–{$end->format('d/m')}) {$tahun}";
+        } elseif ($periode === 'bulanan') {
+            $start = Carbon::create($tahun, $bulan, 1)->startOfDay();
+            $end = $start->copy()->endOfMonth()->endOfDay();
+            $labelPeriode = $start->translatedFormat('F Y');
+        } elseif ($periode === 'triwulanan') {
+            $startMonth = (($triwulan - 1) * 3) + 1;
+            $start = Carbon::create($tahun, $startMonth, 1)->startOfDay();
+            $end = $start->copy()->addMonths(2)->endOfMonth()->endOfDay();
+            $labelPeriode = "3 Bulanan " . ['I (Jan–Mar)', 'II (Apr–Jun)', 'III (Jul–Sep)', 'IV (Okt–Des)'][$triwulan - 1] . " {$tahun}";
         }
 
-        // Cross-DB safe fallback if running SQLite in automated test
-        if (DB::connection()->getDriverName() === 'sqlite' && isset($twMap[$periode])) {
-            $twNum = $twMap[$periode][0];
-            $startMonth = sprintf('%02d', ($twNum - 1) * 3 + 1);
-            $endMonth = sprintf('%02d', ($twNum - 1) * 3 + 3);
-            $dinasQuery = DinasLuar::with(['kartuKendaliSpj'])
-                ->whereYear('tanggal_berangkat', $tahun)
-                ->whereRaw("strftime('%m', tanggal_berangkat) BETWEEN ? AND ?", [$startMonth, $endMonth])
-                ->where(function ($q) use ($user) {
-                    $q->where('pic_user_id', $user->id)
-                        ->orWhereHas('personelLinks', fn ($sub) => $sub->where('user_id', $user->id));
-                });
-            $spjQuery = KartuKendaliSpj::with('dinasLuar')
-                ->whereHas('dinasLuar', fn ($q) => $q->whereYear('tanggal_berangkat', $tahun)
-                    ->whereRaw("strftime('%m', tanggal_berangkat) BETWEEN ? AND ?", [$startMonth, $endMonth]))
-                ->where(function ($q) use ($user) {
-                    $q->where('pic_user_id', $user->id)
-                        ->orWhereHas('dinasLuar.personelLinks', fn ($sub) => $sub->where('user_id', $user->id));
-                });
+        if ($periode !== 'tahunan') {
+            $rencanaQuery->where(function ($q) use ($start, $end) {
+                $q->whereBetween('tanggal_mulai', [$start->toDateString(), $end->toDateString()])
+                    ->orWhereBetween('tanggal_selesai', [$start->toDateString(), $end->toDateString()])
+                    ->orWhere(function ($overlap) use ($start, $end) {
+                        $overlap->where('tanggal_mulai', '<=', $start->toDateString())
+                            ->where('tanggal_selesai', '>=', $end->toDateString());
+                    });
+            });
+            $dinasQuery->whereBetween('tanggal_berangkat', [$start->toDateString(), $end->toDateString()]);
+            $spjQuery->whereHas('dinasLuar', fn ($q) => $q->whereBetween('tanggal_berangkat', [$start->toDateString(), $end->toDateString()]));
+        } else {
+            $labelPeriode = "Rekap Tahunan {$tahun}";
         }
 
         $kegiatan = $rencanaQuery->orderBy('tanggal_mulai')->get();
@@ -108,6 +98,9 @@ class RekapController extends Controller
             'user',
             'tahun',
             'periode',
+            'minggu',
+            'bulan',
+            'triwulan',
             'labelPeriode',
             'kegiatan',
             'totalKegiatan',
@@ -136,7 +129,7 @@ class RekapController extends Controller
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Rekap Kinerja Staf');
 
-        $sheet->setCellValue('A1', 'SIM-KENDALI INFOKOM — BBPOM DI BANDAR LAMPUNG');
+        $sheet->setCellValue('A1', 'SIKOM — BBPOM DI BANDAR LAMPUNG');
         $sheet->mergeCells('A1:G1');
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14)->getColor()->setARGB('FF004282');
 

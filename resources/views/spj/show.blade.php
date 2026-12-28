@@ -10,10 +10,19 @@
 @endphp
 <div class="space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <a href="{{ route('spj.index') }}" class="text-xs font-semibold text-[#004282] hover:underline">← Kembali ke Daftar SPJ</a>
-            <h1 class="mt-1 text-xl font-extrabold text-slate-900">Kelengkapan SPJ &amp; Bukti Pengeluaran</h1>
-            <p class="text-xs text-slate-500">{{ $spj->dinasLuar?->nama_kegiatan }} — {{ $spj->dinasLuar?->tujuan }} (<span class="font-mono">{{ $spj->kode_spj }}</span>)</p>
+        <div class="min-w-0">
+            <div class="flex items-start gap-3">
+                <a href="{{ route('spj.index') }}"
+                   title="Kembali ke Daftar SPJ"
+                   aria-label="Kembali ke Daftar SPJ"
+                   class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004282] shadow-sm transition hover:border-[#004282] hover:bg-blue-50">
+                    <i data-lucide="arrow-left" class="h-4.5 w-4.5"></i>
+                </a>
+                <div class="min-w-0">
+                    <h1 class="text-xl font-extrabold text-slate-900">Kelengkapan SPJ &amp; Bukti Pengeluaran</h1>
+                    <p class="mt-1 text-xs text-slate-500">{{ $spj->dinasLuar?->nama_kegiatan }} — {{ $spj->dinasLuar?->tujuan }} (<span class="font-mono">{{ $spj->kode_spj }}</span>)</p>
+                </div>
+            </div>
         </div>
         @if($spj->link_drive_laporan)
             <a href="{{ $spj->link_drive_laporan }}" target="_blank" rel="noopener"
@@ -82,7 +91,7 @@
                         <div>
                             <h2 class="text-base font-extrabold text-slate-900">{{ $spj->dinasLuar?->nama_kegiatan }} — {{ $spj->dinasLuar?->tujuan }}</h2>
                             <p class="mt-0.5 text-xs text-slate-500">
-                                Pulang: {{ $spj->dinasLuar?->tanggal_pulang?->format('d M Y') }} • PIC: {{ $spj->pic?->name }}
+                                Pulang: {{ $spj->dinasLuar?->tanggal_pulang?->format('d M Y') }} — PIC: {{ $spj->pic?->name }}
                             </p>
                         </div>
                         <span class="rounded-full border px-3 py-1 text-xs font-semibold {{ $spj->badge_status_classes }}">{{ $spj->label_status }}</span>
@@ -106,28 +115,32 @@
                                 $isDone = $val === 'lengkap' || ($field === 'chk_penginapan' && $val === 'tidak_perlu');
                                 $isRevisionTarget = in_array($field, $spj->dokumen_revisi ?? [], true);
                             @endphp
-                            <div class="flex flex-col gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:justify-between {{ $isRevisionTarget ? 'border-red-300 bg-red-50/40' : ($isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white') }}">
-                                <div class="flex items-start gap-2.5">
-                                    <i data-lucide="{{ $isDone ? 'check-circle-2' : 'circle' }}"
-                                       class="mt-0.5 h-4 w-4 shrink-0 {{ $isDone ? 'text-[#08A956]' : 'text-slate-400' }}"></i>
-                                    <div>
-                                        <p class="text-xs font-bold text-slate-900">
-                                            {{ $loop->iteration }}. {{ $meta['title'] }}
-                                            @if($isRevisionTarget)
-                                                <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">Perlu Revisi</span>
-                                            @endif
-                                        </p>
-                                        <p class="text-[11px] text-slate-500">{{ $meta['desc'] }}</p>
-                                    </div>
+                            <div x-data="{ status: @js($val ?? 'belum_lengkap'), allowNa: @js(!empty($meta['allow_na'])) }"
+                                 class="flex items-start gap-3 rounded-xl border p-3.5 {{ $isRevisionTarget ? 'border-red-300 bg-red-50/40' : ($isDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white') }}">
+                                <input type="hidden" name="{{ $field }}" x-bind:value="status">
+                                <button type="button"
+                                        @disabled(!$editable)
+                                        @click="status = allowNa ? (status === 'belum_lengkap' ? 'lengkap' : (status === 'lengkap' ? 'tidak_perlu' : 'belum_lengkap')) : (status === 'lengkap' ? 'belum_lengkap' : 'lengkap')"
+                                        x-bind:class="{
+                                            'border-[#08A956] bg-[#08A956] text-white': status === 'lengkap',
+                                            'border-slate-300 bg-slate-100 text-slate-500': status === 'belum_lengkap',
+                                            'border-[#004282] bg-blue-50 text-[#004282]': status === 'tidak_perlu'
+                                        }"
+                                        class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60"
+                                        x-bind:title="status === 'lengkap' ? 'Lengkap — klik untuk mengubah' : (status === 'tidak_perlu' ? 'Tidak Perlu — klik untuk mengubah' : 'Belum Lengkap — klik untuk melengkapi')"
+                                        x-bind:aria-label="status">
+                                    <span x-show="status === 'lengkap'">✓</span>
+                                    <span x-show="status === 'tidak_perlu'">—</span>
+                                </button>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">
+                                        {{ $loop->iteration }}. {{ $meta['title'] }}
+                                        @if($isRevisionTarget)
+                                            <span class="ml-1 rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">Perlu Revisi</span>
+                                        @endif
+                                    </p>
+                                    <p class="text-[11px] text-slate-500">{{ $meta['desc'] }}</p>
                                 </div>
-                                <select name="{{ $field }}" @disabled(!$editable)
-                                        class="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:border-[#004282]">
-                                    <option value="belum_lengkap" @selected($val === 'belum_lengkap')>Belum Lengkap</option>
-                                    <option value="lengkap" @selected($val === 'lengkap')>Lengkap</option>
-                                    @if(!empty($meta['allow_na']))
-                                        <option value="tidak_perlu" @selected($val === 'tidak_perlu')>Tidak Perlu</option>
-                                    @endif
-                                </select>
                             </div>
                         @endforeach
                     </div>

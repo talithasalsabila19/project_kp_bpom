@@ -648,7 +648,7 @@ class DatabaseSeeder extends Seeder
             ['tabel' => 'rencana_kerja', 'record_id' => $rkKieMetro->id, 'aksi' => 'seed_demo'],
             [
                 'user_id' => $staffA->id,
-                'keterangan' => 'Data simulasi awal modul Staf SIM-KENDALI INFOKOM dimuat.',
+                'keterangan' => 'Data simulasi awal modul Staf SIKOM dimuat.',
                 'created_at' => now(),
             ]
         );

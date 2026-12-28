@@ -44,7 +44,7 @@
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="px-5 py-3.5">
                                 <p class="font-bold text-slate-900">{{ $spj->dinasLuar?->nama_kegiatan }}</p>
-                                <p class="text-[11px] text-slate-500">{{ $spj->dinasLuar?->tujuan }} • <span class="font-mono">{{ $spj->kode_spj }}</span></p>
+                                <p class="text-[11px] text-slate-500">{{ $spj->dinasLuar?->tujuan }} — <span class="font-mono">{{ $spj->kode_spj }}</span></p>
                             </td>
                             <td class="px-4 py-3.5 whitespace-nowrap text-slate-600">
                                 {{ $spj->dinasLuar?->tanggal_berangkat?->format('d M') }} – {{ $spj->dinasLuar?->tanggal_pulang?->format('d M Y') }}

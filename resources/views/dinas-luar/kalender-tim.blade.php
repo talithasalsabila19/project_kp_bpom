@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Kalender Dinas Tim')
-@section('breadcrumb', 'Dinas Luar / Kalender Tim')
+@section('title', 'Kalender Kegiatan')
+@section('breadcrumb', 'Kalender Kegiatan')
 
 @section('content')
 <div class="space-y-5" x-data="{ detail: null }" @cal-detail.window="detail = $event.detail">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-xl font-extrabold text-slate-900">Kalender Dinas Tim Infokom</h1>
+            <h1 class="text-xl font-extrabold text-slate-900">Kalender Kegiatan</h1>
             <p class="text-xs text-slate-500">Pantau ketersediaan seluruh personel Tim Infokom untuk menghindari bentrok penugasan. Rincian nominal biaya dibatasi sesuai hak akses.</p>
         </div>
         <div class="flex items-center gap-3 text-xs">
@@ -58,8 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         plugins: [window.FullCalendarLib.dayGridPlugin, window.FullCalendarLib.interactionPlugin],
         initialView: 'dayGridMonth',
         locale: 'id',
-        headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth' },
-        buttonText: { today: 'Hari Ini' },
+        headerToolbar: { left: 'prev', center: 'title', right: 'next' },
         events: @js($events),
         height: 'auto',
         eventClick(info) {

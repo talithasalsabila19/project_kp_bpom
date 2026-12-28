@@ -12,9 +12,15 @@
     butuhDinas: {{ old('butuh_dinas_luar', '0') == '1' ? 'true' : 'false' }},
     paguUrl: '{{ route('rencana-kerja.pagu-summary') }}'
 })">
-    <div>
-        <h1 class="text-xl font-extrabold text-slate-900">Tambah Rencana Kerja Saya</h1>
-        <p class="text-xs text-slate-500">Catat rencana kegiatan beserta sub-kegiatan, periode, indikator PK, estimasi anggaran, dan tautan bukti dukung.</p>
+    <div class="flex items-start gap-3">
+        <a href="{{ route('rencana-kerja.index') }}" title="Kembali" aria-label="Kembali"
+           class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004282] shadow-sm transition hover:border-[#004282] hover:bg-blue-50">
+            <i data-lucide="arrow-left" class="h-4.5 w-4.5"></i>
+        </a>
+        <div>
+            <h1 class="text-xl font-extrabold text-slate-900">Tambah Rencana Kerja Saya</h1>
+            <p class="mt-1 text-xs text-slate-500">Catat rencana kegiatan beserta sub-kegiatan, periode, indikator PK, estimasi anggaran, dan tautan bukti dukung.</p>
+        </div>
     </div>
 
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -274,9 +280,6 @@
 
             {{-- Actions --}}
             <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-5 py-4 sm:px-6 rounded-b-xl">
-                <a href="{{ route('rencana-kerja.index') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
-                    ← Kembali ke Riwayat
-                </a>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="submit" name="action" value="draft"
                             class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">

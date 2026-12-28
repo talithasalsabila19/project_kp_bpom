@@ -6,10 +6,19 @@
 @section('content')
 <div class="space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <a href="{{ route('spj.index') }}" class="text-xs font-semibold text-[#004282] hover:underline">← Kembali ke Daftar SPJ</a>
-            <h1 class="mt-1 text-xl font-extrabold text-slate-900">{{ $spj->dinasLuar?->nama_kegiatan }} — {{ $spj->dinasLuar?->tujuan }}</h1>
-            <p class="text-xs text-slate-500">Kode SPJ: <span class="font-mono">{{ $spj->kode_spj }}</span> • Selesai &amp; Diserahkan ke TU</p>
+        <div class="min-w-0">
+            <div class="flex items-start gap-3">
+                <a href="{{ route('spj.index') }}"
+                   title="Kembali ke Daftar SPJ"
+                   aria-label="Kembali ke Daftar SPJ"
+                   class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004282] shadow-sm transition hover:border-[#004282] hover:bg-blue-50">
+                    <i data-lucide="arrow-left" class="h-4.5 w-4.5"></i>
+                </a>
+                <div class="min-w-0">
+                    <h1 class="text-xl font-extrabold text-slate-900">{{ $spj->dinasLuar?->nama_kegiatan }} — {{ $spj->dinasLuar?->tujuan }}</h1>
+                    <p class="mt-1 text-xs text-slate-500">Kode SPJ: <span class="font-mono">{{ $spj->kode_spj }}</span> — Selesai &amp; Diserahkan ke TU</p>
+                </div>
+            </div>
         </div>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-[#08A956]">
             <i data-lucide="check-circle-2" class="h-4 w-4"></i>

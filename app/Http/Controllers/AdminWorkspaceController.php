@@ -154,7 +154,7 @@ class AdminWorkspaceController extends Controller
             case 'settings':
                 $settings ??= new AdminSystemSetting([
                     'nama_instansi' => 'BBPOM di Bandar Lampung',
-                    'nama_aplikasi' => 'SIM-KENDALI INFOKOM',
+                    'nama_aplikasi' => 'SIKOM',
                     'tahun_anggaran_aktif' => $activeYear,
                     'format_nomor_dokumen' => '{jenis}/{nomor}/{unit}/{tahun}',
                 ]);
@@ -349,7 +349,7 @@ class AdminWorkspaceController extends Controller
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Rekap Kegiatan');
         $sheet->fromArray([
-            ['SIM-KENDALI INFOKOM — REKAP KEGIATAN'],
+            ['SIKOM — REKAP KEGIATAN'],
             ["Periode {$startDate} s.d. {$endDate}"],
             ['Nama Kegiatan', 'Subkegiatan', 'Pegawai', 'Tanggal Mulai', 'Tanggal Selesai', 'Anggaran', 'Status'],
         ], null, 'A1');

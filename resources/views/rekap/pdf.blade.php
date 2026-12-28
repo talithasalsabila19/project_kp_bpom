@@ -19,8 +19,8 @@
 </head>
 <body>
     <div class="header">
-        <h1>SIM-KENDALI INFOKOM — BBPOM di Bandar Lampung</h1>
-        <p>Rekap Kinerja {{ $labelPeriode }} • Pegawai: <strong>{{ $user->name }}</strong> (NIP: {{ $user->nip }})</p>
+        <h1>SIKOM — BBPOM di Bandar Lampung</h1>
+        <p>Rekap Kinerja {{ $labelPeriode }} — Pegawai: <strong>{{ $user->name }}</strong> (NIP: {{ $user->nip }})</p>
     </div>
 
     <table class="summary">
@@ -70,6 +70,6 @@
         </tbody>
     </table>
 
-    <p class="footer">Dicetak otomatis dari SIM-KENDALI INFOKOM pada {{ now()->translatedFormat('d F Y, H:i') }} WIB.</p>
+    <p class="footer">Dicetak otomatis dari SIKOM pada {{ now()->translatedFormat('d F Y, H:i') }} WIB.</p>
 </body>
 </html>

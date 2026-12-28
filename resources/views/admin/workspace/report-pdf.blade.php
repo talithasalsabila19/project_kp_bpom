@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Rekap Kegiatan SIM-KENDALI</title>
+    <title>Rekap Kegiatan SIKOM</title>
     <style>
         body { color: #263445; font-family: DejaVu Sans, sans-serif; font-size: 10px; }
         h1 { color: #004282; font-size: 16px; margin: 0 0 5px; }
@@ -14,7 +14,7 @@
     </style>
 </head>
 <body>
-    <h1>SIM-KENDALI INFOKOM — Rekap Kegiatan</h1>
+    <h1>SIKOM — Rekap Kegiatan</h1>
     <p>Periode {{ \Carbon\Carbon::parse($startDate)->format('d/m/Y') }} sampai {{ \Carbon\Carbon::parse($endDate)->format('d/m/Y') }}</p>
     <table>
         <thead><tr><th>Nama kegiatan</th><th>Subkegiatan</th><th>Pegawai</th><th>Tanggal</th><th>Anggaran</th><th>Status</th></tr></thead>

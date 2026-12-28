@@ -20,8 +20,7 @@
                             {{ $user->role?->display_name ?? 'Staf / PIC' }}
                         </span>
                     </div>
-                    <p class="mt-0.5 text-xs text-slate-500">NIP: <strong class="text-slate-800">{{ $user->nip }}</strong> • Username: <code class="font-mono text-[#004282]">{{ $user->username ?? $user->kode_pegawai }}</code></p>
-                    <p class="mt-0.5 text-xs text-slate-500">{{ $user->unit_kerja }} • Sub-Kegiatan: {{ $user->subKegiatan?->nama ?? '-' }}</p>
+                    <p class="mt-0.5 text-xs text-slate-500">Kode Staf: <strong class="text-slate-800">{{ $user->kode_pegawai }}</strong></p>
                 </div>
             </div>
             <form method="POST" action="{{ route('logout') }}">
@@ -51,7 +50,7 @@
                         <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="mb-1 block text-xs font-semibold text-slate-700">NIP (Terkunci)</label>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">NIP</label>
                         <input type="text" value="{{ $user->nip }}" disabled class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500">
                     </div>
                     <div>
@@ -63,11 +62,11 @@
                         <input type="text" name="telepon" value="{{ old('telepon', $user->telepon) }}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                     </div>
                     <div>
-                        <label class="mb-1 block text-xs font-semibold text-slate-700">Jabatan</label>
-                        <input type="text" name="jabatan" value="{{ old('jabatan', $user->jabatan) }}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Unit Kerja</label>
+                        <input type="text" value="{{ $user->unit_kerja ?? 'BBPOM di Bandar Lampung - Tim Infokom' }}" disabled class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500">
                     </div>
                     <div>
-                        <label class="mb-1 block text-xs font-semibold text-slate-700">Username (Terkunci)</label>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Username</label>
                         <input type="text" value="{{ $user->username ?? $user->kode_pegawai }}" disabled class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500">
                     </div>
                 </div>

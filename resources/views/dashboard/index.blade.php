@@ -353,7 +353,7 @@
                             <tr class="hover:bg-slate-50/70">
                                 <td class="px-5 py-3">
                                     <p class="font-semibold text-slate-900">{{ $spj->dinasLuar?->nama_kegiatan }}</p>
-                                    <p class="text-[11px] text-slate-500">{{ $spj->dinasLuar?->tujuan }} • {{ $spj->kode_spj }}</p>
+                                    <p class="text-[11px] text-slate-500">{{ $spj->dinasLuar?->tujuan }} — {{ $spj->kode_spj }}</p>
                                 </td>
                                 <td class="px-4 py-3">
                                     <span class="font-medium {{ $spj->level_keterlambatan === 'overdue' ? 'text-red-600' : ($spj->level_keterlambatan === 'peringatan' ? 'text-amber-600' : 'text-slate-700') }}">

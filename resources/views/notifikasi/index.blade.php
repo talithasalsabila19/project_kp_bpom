@@ -46,7 +46,7 @@
                                 @endif
                             </div>
                             <p class="mt-1 text-xs leading-relaxed text-slate-600">{{ $item->pesan }}</p>
-                            <p class="mt-1.5 text-[11px] text-slate-400">{{ $item->created_at->translatedFormat('d F Y, H:i') }} • {{ $item->created_at->diffForHumans() }}</p>
+                            <p class="mt-1.5 text-[11px] text-slate-400">{{ $item->created_at->translatedFormat('d F Y, H:i') }} — {{ $item->created_at->diffForHumans() }}</p>
                         </div>
                     </div>
                     <div class="flex shrink-0 items-center gap-2">

@@ -396,6 +396,32 @@ a:focus-visible {
     color: #0F172A;
 }
 
+#team-calendar .fc .fc-toolbar {
+    align-items: center;
+}
+
+#team-calendar .fc .fc-toolbar-chunk {
+    display: flex;
+    align-items: center;
+}
+
+#team-calendar .fc .fc-toolbar-chunk:first-child {
+    justify-content: flex-start;
+}
+
+#team-calendar .fc .fc-toolbar-chunk:last-child {
+    justify-content: flex-end;
+}
+
+#team-calendar .fc .fc-prev-button,
+#team-calendar .fc .fc-next-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+}
+
 .fc .fc-button-primary {
     background-color: #004282 !important;
     border-color: #004282 !important;
@@ -414,8 +440,22 @@ a:focus-visible {
     opacity: 0.55;
 }
 
-.fc .fc-daygrid-day.fc-day-today {
-    background-color: #EFF6FF !important;
+#team-calendar .fc .fc-daygrid-day.fc-day-today {
+    background-color: #FFFFFF !important;
+}
+
+#team-calendar .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+    display: inline-flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0.25rem;
+    border-radius: 9999px;
+    background-color: #004282;
+    color: #FFFFFF;
+    font-weight: 800;
+    line-height: 1;
 }
 
 .fc .fc-event {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard Admin') — {{ $settings?->nama_aplikasi ?? 'SIM-KENDALI INFOKOM' }}</title>
+    <title>@yield('title', 'Dashboard Admin') — {{ $settings?->nama_aplikasi ?? 'SIKOM' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
                     </span>
                 @endif
                 <span x-show="!sidebarCollapsed" class="min-w-0 leading-tight">
-                    <span class="block truncate text-[13px] font-bold text-[#004282]">{{ $settings?->nama_aplikasi ?? 'SIM-KENDALI INFOKOM' }}</span>
+                    <span class="block truncate text-[13px] font-bold text-[#004282]">{{ $settings?->nama_aplikasi ?? 'SIKOM' }}</span>
                     <span class="block truncate text-[11px] text-slate-500">Admin Sistem</span>
                 </span>
             </a>
@@ -164,7 +164,7 @@
                     <i data-lucide="menu" class="h-5 w-5"></i>
                 </button>
                 <div class="truncate text-xs text-slate-500 sm:text-[13px]">
-                    <span class="hidden sm:inline">SIM-KENDALI / </span>
+                    <span class="hidden sm:inline">SIKOM / </span>
                     <span class="font-semibold text-slate-800">@yield('breadcrumb', 'Dashboard')</span>
                 </div>
             </div>
@@ -207,7 +207,7 @@
             @yield('content')
         </main>
         <footer class="border-t border-slate-200 bg-white px-4 py-3 text-center text-[11px] text-slate-500 sm:px-6">
-            {{ $settings?->nama_aplikasi ?? 'SIM-KENDALI INFOKOM' }} · {{ $settings?->nama_instansi ?? 'BBPOM di Bandar Lampung' }} · Tahun Anggaran {{ $settings?->tahun_anggaran_aktif ?? now()->year }}
+            {{ $settings?->nama_aplikasi ?? 'SIKOM' }} · {{ $settings?->nama_instansi ?? 'BBPOM di Bandar Lampung' }} · Tahun Anggaran {{ $settings?->tahun_anggaran_aktif ?? now()->year }}
         </footer>
     </div>
 </div>

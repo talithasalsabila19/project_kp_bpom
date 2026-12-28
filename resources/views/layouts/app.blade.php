@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — SIM-KENDALI INFOKOM</title>
+    <title>@yield('title', 'Dashboard') — SIKOM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -44,13 +44,13 @@
         class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-[244px] flex-col border-r border-slate-200 bg-white transition-all duration-200 ease-out">
 
         {{-- Brand Header --}}
-        <div class="flex h-14 items-center justify-between border-b border-slate-100 px-4">
+        <div class="flex h-16 items-center justify-between border-b border-slate-100 px-4">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 overflow-hidden">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#004282] text-white shadow-sm">
                     <i data-lucide="shield-check" class="h-5 w-5"></i>
                 </div>
                 <div x-show="!sidebarCollapsed" x-transition.opacity class="min-w-0 leading-tight">
-                    <div class="truncate text-sm font-extrabold tracking-tight text-[#004282]">SIM-KENDALI</div>
+                    <div class="truncate text-sm font-extrabold tracking-tight text-[#004282]">SIKOM</div>
                     <div class="flex items-center gap-1 truncate text-[11px] font-semibold text-[#08A956]">
                         <span class="h-1.5 w-1.5 rounded-full bg-[#08A956]"></span>
                         Ruang Kerja Staf
@@ -136,13 +136,16 @@
                                 <i data-lucide="calendar-check" class="h-3.5 w-3.5 shrink-0"></i>
                                 <span>Jadwal Dinas Saya</span>
                             </a>
-                            <a href="{{ route('dinas-luar.kalender-tim') }}"
-                               class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium transition-colors {{ request()->routeIs('dinas-luar.kalender-tim') ? 'bg-[#004282] text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-[#004282]' }}">
-                                <i data-lucide="calendar-days" class="h-3.5 w-3.5 shrink-0"></i>
-                                <span>Kalender Dinas Tim</span>
-                            </a>
                         </div>
                     </div>
+
+                    {{-- Kalender Kegiatan --}}
+                    <a href="{{ route('dinas-luar.kalender-tim') }}"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors {{ request()->routeIs('dinas-luar.kalender-tim') ? 'bg-[#004282] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                       title="Kalender Kegiatan">
+                        <i data-lucide="calendar-days" class="h-[18px] w-[18px] shrink-0"></i>
+                        <span x-show="!sidebarCollapsed" class="truncate">Kalender Kegiatan</span>
+                    </a>
 
                     {{-- 4. Kartu Kendali SPJ --}}
                     <a href="{{ route('spj.index') }}"
@@ -152,29 +155,14 @@
                         <span x-show="!sidebarCollapsed" class="truncate">Kartu Kendali SPJ</span>
                     </a>
 
-                    {{-- 5. Rekap Triwulan & Unduh --}}
+                    {{-- 5. Rekap Kegiatan --}}
                     <a href="{{ route('rekap.index') }}"
                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors {{ request()->routeIs('rekap.*') ? 'bg-[#004282] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                       title="Rekap Triwulan & Unduh">
+                       title="Rekap Kegiatan">
                         <i data-lucide="bar-chart-3" class="h-[18px] w-[18px] shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Rekap Triwulan & Unduh</span>
+                        <span x-show="!sidebarCollapsed" class="truncate">Rekap Kegiatan</span>
                     </a>
 
-                    {{-- 6. Notifikasi --}}
-                    <a href="{{ route('notifikasi.index') }}"
-                       class="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors {{ request()->routeIs('notifikasi.*') ? 'bg-[#004282] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                       title="Notifikasi">
-                        <span class="flex items-center gap-3 min-w-0">
-                            <i data-lucide="bell" class="h-[18px] w-[18px] shrink-0"></i>
-                            <span x-show="!sidebarCollapsed" class="truncate">Notifikasi</span>
-                        </span>
-                        @if($unreadCount > 0)
-                            <span x-show="!sidebarCollapsed"
-                                  class="rounded-full px-2 py-0.5 text-[10.5px] font-bold {{ request()->routeIs('notifikasi.*') ? 'bg-white/20 text-white' : 'bg-red-500 text-white' }}">
-                                {{ $unreadCount }}
-                            </span>
-                        @endif
-                    </a>
                 </div>
             </div>
 
@@ -209,12 +197,12 @@
         {{-- User Footer Chip --}}
         <div class="border-t border-slate-100 p-3">
             <div class="flex items-center gap-2.5 rounded-lg p-1.5">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#004282]/10 text-xs font-bold text-[#004282]">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#004282]/10 text-[11px] font-bold text-[#004282]">
                     {{ $authUser->initials }}
                 </div>
                 <div x-show="!sidebarCollapsed" class="min-w-0 flex-1 leading-tight">
-                    <div class="truncate text-xs font-bold text-slate-900">{{ $authUser->name }}</div>
-                    <div class="truncate text-[11px] text-slate-500">{{ $authUser->kode_pegawai ?? 'STAF' }} • {{ $authUser->jabatan ?? 'PIC' }}</div>
+                    <div class="truncate text-[11px] font-bold text-slate-900">{{ $authUser->name }}</div>
+                    <div class="truncate text-[10px] text-slate-500">{{ $authUser->kode_pegawai ?? 'STAF' }}</div>
                 </div>
                 <form x-show="!sidebarCollapsed" method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -230,22 +218,22 @@
     <div :class="sidebarCollapsed ? 'lg:pl-[74px]' : 'lg:pl-[244px]'"
          class="flex min-h-screen min-w-0 flex-1 flex-col transition-all duration-200 ease-out">
 
-        <header class="app-topbar sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 text-slate-800 sm:px-6">
+        <header class="app-topbar sticky top-0 z-30 flex h-16 items-center justify-between gap-5 border-b border-[#003163] bg-gradient-to-r from-[#004282] via-[#004282] to-[#08A956] px-5 text-white sm:px-8">
             <div class="flex min-w-0 items-center gap-3">
-                <button @click="mobileMenu = true" class="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-[#004282] lg:hidden" aria-label="Buka menu">
+                <button @click="mobileMenu = true" class="rounded-lg p-2 text-white transition hover:bg-white/10 lg:hidden" aria-label="Buka menu">
                     <i data-lucide="menu" class="h-5 w-5"></i>
                 </button>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 truncate text-xs text-slate-500 sm:text-[13px]">
-                        <span class="hidden font-medium sm:inline">SIM-KENDALI</span>
-                        <span class="hidden text-slate-300 sm:inline">/</span>
-                        <span class="truncate font-semibold text-slate-800">@yield('breadcrumb', 'Dashboard & Tugas')</span>
+                    <div class="flex items-center gap-1.5 truncate text-xs text-white/75 sm:text-[13px]">
+                        <span class="hidden font-medium sm:inline">SIKOM</span>
+                        <span class="hidden text-white/50 sm:inline">/</span>
+                        <span class="truncate font-semibold text-white">@yield('breadcrumb', 'Dashboard & Tugas')</span>
                     </div>
                 </div>
             </div>
 
             <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
-                <span class="hidden items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600 lg:flex">
+                <span class="hidden items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-xs text-white lg:flex">
                     <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
                     {{ \Carbon\Carbon::today()->translatedFormat('l, d F Y') }}
                 </span>
@@ -253,7 +241,7 @@
                 {{-- Notification Dropdown --}}
                 <div class="relative" @click.outside="notifOpen = false">
                     <button @click="notifOpen = !notifOpen" aria-label="Notifikasi" title="Notifikasi"
-                            class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-[#004282]">
+                            class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition hover:bg-white/20">
                         <i data-lucide="bell" class="h-4 w-4"></i>
                         @if($unreadCount > 0)
                             <span class="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
@@ -306,15 +294,6 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 border-l border-slate-200 pl-2.5 sm:pl-3">
-                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF2FA] text-xs font-semibold text-[#004282]">
-                        {{ $authUser->initials }}
-                    </div>
-                    <div class="hidden min-w-0 leading-tight sm:block">
-                        <p class="max-w-36 truncate text-xs font-semibold text-slate-800">{{ $authUser->name }}</p>
-                        <p class="max-w-36 truncate text-[11px] text-slate-500">{{ $authUser->jabatan ?? 'Pegawai' }}</p>
-                    </div>
-                </div>
             </div>
         </header>
 
@@ -360,8 +339,8 @@
 
         {{-- Institutional Footer --}}
         <footer class="app-footer border-t border-slate-200 bg-white px-4 py-2.5 text-center text-[11px] text-slate-500 sm:flex sm:items-center sm:justify-between sm:px-6 sm:text-left">
-            <span><strong>SIM-KENDALI INFOKOM</strong> — Balai Besar Pengawas Obat dan Makanan di Bandar Lampung</span>
-            <span class="mt-0.5 block sm:mt-0">Tim Informasi dan Komunikasi • TA {{ now()->year }}</span>
+            <span><strong>SIKOM</strong> — Balai Besar Pengawas Obat dan Makanan di Bandar Lampung</span>
+            <span class="mt-0.5 block sm:mt-0">Tim Informasi dan Komunikasi — TA {{ now()->year }}</span>
         </footer>
     </div>
 </div>

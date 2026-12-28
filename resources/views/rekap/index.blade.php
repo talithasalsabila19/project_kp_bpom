@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Rekap Triwulan & Unduh')
-@section('breadcrumb', 'Rekap Triwulan & Unduh')
+@section('title', 'Rekap Kegiatan')
+@section('breadcrumb', 'Rekap Kegiatan')
 
 @section('content')
 <div class="space-y-5">
@@ -9,18 +9,18 @@
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
                 <p class="text-[11px] font-bold uppercase tracking-wider text-[#08A956]">Laporan Kinerja &amp; Realisasi Staf</p>
-                <h1 class="mt-0.5 text-xl font-extrabold text-slate-900">Rekap Keseluruhan &amp; Triwulan Staf</h1>
+                <h1 class="mt-0.5 text-xl font-extrabold text-slate-900">Rekap Kegiatan Staf</h1>
                 <p class="mt-1 text-xs text-slate-500">
                     Periode aktif: <strong>{{ $labelPeriode }}</strong>. Kegiatan yang belum selesai tetap ditampilkan dan tidak otomatis dianggap selesai.
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('rekap.export.excel', ['periode' => $periode, 'tahun' => $tahun]) }}"
+                <a href="{{ route('rekap.export.excel', array_filter(['periode' => $periode, 'tahun' => $tahun, 'minggu' => $periode === 'mingguan' ? $minggu : null, 'bulan' => $periode === 'bulanan' ? $bulan : null, 'triwulan' => $periode === 'triwulanan' ? $triwulan : null])) }}"
                    class="inline-flex items-center gap-2 rounded-xl bg-[#08A956] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#068A45]">
                     <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
                     <span>Unduh Excel (.xlsx)</span>
                 </a>
-                <a href="{{ route('rekap.export.pdf', ['periode' => $periode, 'tahun' => $tahun]) }}"
+                <a href="{{ route('rekap.export.pdf', array_filter(['periode' => $periode, 'tahun' => $tahun, 'minggu' => $periode === 'mingguan' ? $minggu : null, 'bulan' => $periode === 'bulanan' ? $bulan : null, 'triwulan' => $periode === 'triwulanan' ? $triwulan : null])) }}"
                    class="inline-flex items-center gap-2 rounded-xl bg-[#004282] px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#003163]">
                     <i data-lucide="file-text" class="h-4 w-4"></i>
                     <span>Unduh PDF</span>
@@ -30,12 +30,35 @@
 
         {{-- Periode Switcher --}}
         <form method="GET" action="{{ route('rekap.index') }}" class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-            @foreach(['tw1' => 'TW I (Jan–Mar)', 'tw2' => 'TW II (Apr–Jun)', 'tw3' => 'TW III (Jul–Sep)', 'tw4' => 'TW IV (Okt–Des)', 'tahunan' => 'Rekap Tahunan'] as $key => $label)
-                <a href="{{ route('rekap.index', ['periode' => $key, 'tahun' => $tahun]) }}"
-                   class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $periode === $key ? 'bg-[#004282] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                    {{ $label }}
-                </a>
+            @foreach(['mingguan' => 'Perminggu', 'bulanan' => 'Perbulan', 'triwulanan' => 'Per 3 Bulan', 'tahunan' => 'Pertahun'] as $key => $label)
+                <a href="{{ route('rekap.index', array_filter(['periode' => $key, 'tahun' => $tahun, 'minggu' => $key === 'mingguan' ? $minggu : null, 'bulan' => $key === 'bulanan' ? $bulan : null, 'triwulan' => $key === 'triwulanan' ? $triwulan : null])) }}"
+                   class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $periode === $key ? 'bg-[#004282] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">{{ $label }}</a>
             @endforeach
+
+            @if($periode === 'mingguan')
+                <select name="minggu" onchange="this.form.submit()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                    @for($i = 1; $i <= 53; $i++)
+                        @php
+                            $mingguMulai = \Carbon\Carbon::now()->setISODate($tahun, $i, 1)->startOfDay();
+                            $mingguSelesai = $mingguMulai->copy()->addDays(6)->endOfDay();
+                            $rentangMinggu = $mingguMulai->translatedFormat('d M') . '–' . $mingguSelesai->translatedFormat('d M Y');
+                        @endphp
+                        <option value="{{ $i }}" @selected($minggu === $i)>Minggu ke-{{ $i }} ({{ $rentangMinggu }})</option>
+                    @endfor
+                </select>
+            @elseif($periode === 'bulanan')
+                <select name="bulan" onchange="this.form.submit()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                    @foreach(['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] as $index => $namaBulan)
+                        <option value="{{ $index + 1 }}" @selected($bulan === $index + 1)>{{ $namaBulan }}</option>
+                    @endforeach
+                </select>
+            @elseif($periode === 'triwulanan')
+                <select name="triwulan" onchange="this.form.submit()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                    @foreach(['I (Jan–Mar)', 'II (Apr–Jun)', 'III (Jul–Sep)', 'IV (Okt–Des)'] as $index => $namaTriwulan)
+                        <option value="{{ $index + 1 }}" @selected($triwulan === $index + 1)>3 Bulanan {{ $namaTriwulan }}</option>
+                    @endforeach
+                </select>
+            @endif
             <div class="ml-auto flex items-center gap-2">
                 <input type="hidden" name="periode" value="{{ $periode }}">
                 <label class="text-xs font-semibold text-slate-500">Tahun:</label>
@@ -53,7 +76,7 @@
         <div class="sim-card p-5">
             <p class="text-[11px] font-bold uppercase text-slate-400">Total Kegiatan</p>
             <p class="mt-1.5 text-3xl font-extrabold text-slate-900">{{ $totalKegiatan }}</p>
-            <p class="mt-1 text-xs text-slate-500">{{ $selesai }} selesai • {{ $berjalan }} berjalan • {{ $tertunda }} tertunda</p>
+            <p class="mt-1 text-xs text-slate-500">{{ $selesai }} selesai — {{ $berjalan }} berjalan — {{ $tertunda }} tertunda</p>
         </div>
         <div class="sim-card p-5">
             <p class="text-[11px] font-bold uppercase text-slate-400">Persentase Capaian</p>
@@ -63,7 +86,7 @@
         <div class="sim-card p-5">
             <p class="text-[11px] font-bold uppercase text-slate-400">Perjalanan Dinas &amp; SPJ</p>
             <p class="mt-1.5 text-3xl font-extrabold text-[#004282]">{{ $jumlahDinas }} <span class="text-base font-semibold text-slate-400">dinas</span></p>
-            <p class="mt-1 text-xs text-slate-500">{{ $spjSelesai }} SPJ selesai • {{ $spjBelumLengkap }} belum lengkap</p>
+            <p class="mt-1 text-xs text-slate-500">{{ $spjSelesai }} SPJ selesai — {{ $spjBelumLengkap }} belum lengkap</p>
         </div>
         <div class="sim-card p-5">
             <p class="text-[11px] font-bold uppercase text-slate-400">Total Estimasi Anggaran</p>
@@ -92,8 +115,8 @@
                     <p class="mt-1 text-xs text-slate-500">Daftar rencana kerja, status, dan tautan bukti dukung Drive.</p>
                 </div>
                 <div class="mt-4 flex gap-2">
-                    <a href="{{ route('rekap.export.excel', ['periode' => $periode, 'tahun' => $tahun]) }}" class="flex-1 rounded-lg bg-[#08A956] py-1.5 text-center text-[11px] font-semibold text-white">Excel</a>
-                    <a href="{{ route('rekap.export.pdf', ['periode' => $periode, 'tahun' => $tahun]) }}" class="flex-1 rounded-lg bg-[#004282] py-1.5 text-center text-[11px] font-semibold text-white">PDF</a>
+                    <a href="{{ route('rekap.export.excel', array_filter(['periode' => $periode, 'tahun' => $tahun, 'minggu' => $periode === 'mingguan' ? $minggu : null, 'bulan' => $periode === 'bulanan' ? $bulan : null, 'triwulan' => $periode === 'triwulanan' ? $triwulan : null])) }}" class="flex-1 rounded-lg bg-[#08A956] py-1.5 text-center text-[11px] font-semibold text-white">Excel</a>
+                    <a href="{{ route('rekap.export.pdf', array_filter(['periode' => $periode, 'tahun' => $tahun, 'minggu' => $periode === 'mingguan' ? $minggu : null, 'bulan' => $periode === 'bulanan' ? $bulan : null, 'triwulan' => $periode === 'triwulanan' ? $triwulan : null])) }}" class="flex-1 rounded-lg bg-[#004282] py-1.5 text-center text-[11px] font-semibold text-white">PDF</a>
                 </div>
             </div>
             <div class="sim-card p-5 flex flex-col justify-between">

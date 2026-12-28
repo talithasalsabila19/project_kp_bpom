@@ -37,7 +37,7 @@ return new class extends Migration
         Schema::create('admin_system_settings', function (Blueprint $table): void {
             $table->id();
             $table->string('nama_instansi', 200)->default('BBPOM di Bandar Lampung');
-            $table->string('nama_aplikasi', 150)->default('SIM-KENDALI INFOKOM');
+            $table->string('nama_aplikasi', 150)->default('SIKOM');
             $table->string('logo_url', 500)->nullable();
             $table->unsignedSmallInteger('tahun_anggaran_aktif');
             $table->string('format_nomor_dokumen', 150)->default('{jenis}/{nomor}/{unit}/{tahun}');

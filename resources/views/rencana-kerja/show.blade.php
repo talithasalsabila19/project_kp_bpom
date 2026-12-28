@@ -6,9 +6,14 @@
 @section('content')
 <div class="space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <a href="{{ route('rencana-kerja.index') }}" class="text-xs font-semibold text-[#004282] hover:underline">← Kembali ke Riwayat Rencana Kerja</a>
-            <h1 class="mt-1 text-xl font-extrabold text-slate-900">{{ $rencanaKerja->nama_kegiatan }}</h1>
+        <div class="flex items-start gap-3">
+            <a href="{{ route('rencana-kerja.index') }}" title="Kembali" aria-label="Kembali"
+               class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#004282] shadow-sm transition hover:border-[#004282] hover:bg-blue-50">
+                <i data-lucide="arrow-left" class="h-4.5 w-4.5"></i>
+            </a>
+            <div>
+                <h1 class="text-xl font-extrabold text-slate-900">{{ $rencanaKerja->nama_kegiatan }}</h1>
+            </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             @if($rencanaKerja->butuh_dinas_luar && $rencanaKerja->dinasLuar->isEmpty())

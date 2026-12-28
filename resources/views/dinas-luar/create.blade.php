@@ -190,7 +190,7 @@
                                     <div class="min-w-0">
                                         <p class="font-bold text-slate-900 truncate">
                                             <span x-text="person.name"></span>
-                                            <span class="font-normal text-slate-500" x-text="'• ' + person.kode"></span>
+                                            <span class="font-normal text-slate-500" x-text="'— ' + person.kode"></span>
                                             <span x-show="person.id === picId" class="ml-1 rounded bg-[#004282] px-1.5 py-0.5 text-[9px] font-bold text-white">PIC</span>
                                         </p>
                                         <p class="text-[11px] text-slate-500 truncate" x-text="person.nip + ' — ' + person.jabatan"></p>
@@ -325,7 +325,7 @@
                             </div>
                             <p class="mt-0.5 text-[11px] text-slate-500">{{ $ps->tujuan }}</p>
                             <p class="mt-1.5 text-[11px] font-medium text-slate-600">
-                                {{ $ps->tanggal_berangkat->format('d M') }} – {{ $ps->tanggal_pulang->format('d M Y') }} •
+                                {{ $ps->tanggal_berangkat->format('d M') }} – {{ $ps->tanggal_pulang->format('d M Y') }} —
                                 Rp{{ number_format((float)$ps->estimasi_biaya, 0, ',', '.') }}
                             </p>
                         </a>

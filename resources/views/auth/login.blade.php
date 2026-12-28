@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — SIM-KENDALI INFOKOM</title>
+    <title>Masuk — SIKOM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
                         <i data-lucide="shield-check" class="h-5 w-5"></i>
                     </div>
                     <div class="leading-tight">
-                        <p class="text-[13px] font-extrabold tracking-tight text-white">SIM-KENDALI INFOKOM</p>
+                        <p class="text-[13px] font-extrabold tracking-tight text-white">SIKOM</p>
                         <p class="flex items-center gap-1 text-[10.5px] font-medium text-blue-100">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#08A956]"></span>
                             BBPOM di Bandar Lampung
@@ -76,9 +76,9 @@
             <div>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#08A956]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#08A956]"></span>
-                    Portal Resmi Tim Infokom • TA 2027
+                    Portal Resmi Tim Infokom — TA 2027
                 </span>
-                <h2 class="mt-2.5 text-[20px] font-extrabold tracking-tight text-slate-900">Masuk ke SIM-KENDALI INFOKOM</h2>
+                <h2 class="mt-2.5 text-[20px] font-extrabold tracking-tight text-slate-900">Masuk ke SIKOM</h2>
                 <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">
                     Gunakan NIP atau email dinas yang terdaftar. Hak akses ditentukan oleh role pada akun Anda.
                 </p>
@@ -162,7 +162,7 @@
                 <div class="pt-1">
                     <button type="submit"
                             class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#004282] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#003163] active:scale-[0.99]">
-                        <span>Masuk ke SIM-KENDALI</span>
+                        <span>Masuk ke SIKOM</span>
                         <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </button>
                 </div>
