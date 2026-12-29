@@ -29,8 +29,8 @@ class DatabaseSeeder extends Seeder
 
         // 1. Roles
         $roleStaff = Role::updateOrCreate(['name' => 'staff'], [
-            'display_name' => 'Staf / PIC Sub-Kegiatan',
-            'description' => 'Mengelola rencana kerja pribadi, dinas luar, kartu kendali SPJ, dan rekap triwulan.',
+            'display_name' => 'Staff',
+            'description' => 'Mengelola rencana kerja, dinas luar, kartu kendali SPJ, dan rekap kegiatan.',
         ]);
         $roleKetua = Role::updateOrCreate(['name' => 'ketua_tim'], [
             'display_name' => 'Ketua Tim Infokom',
@@ -118,7 +118,7 @@ class DatabaseSeeder extends Seeder
         // 5. Users: 7 Staf Infokom + placeholder Ketua Tim & Admin Keuangan
         $demoPass = Hash::make('staf12345');
         $staffData = [
-            ['kode' => 'STAF01', 'nip' => '199401012020121001', 'username' => 'salwa', 'name' => 'Salwa', 'email' => 'salwa@pom.go.id', 'jabatan' => 'PIC Sub-Kegiatan KIE', 'sub' => $subKie->id, 'telp' => '0812-0000-0001'],
+            ['kode' => 'STAF01', 'nip' => '199401012020121001', 'username' => 'salwa', 'name' => 'Salwa', 'email' => 'salwa@pom.go.id', 'jabatan' => 'Staff', 'sub' => $subKie->id, 'telp' => '0812-0000-0001'],
             ['kode' => 'STAF02', 'nip' => '199502022020122002', 'username' => 'staff_b', 'name' => 'Staff B', 'email' => 'staf.b@bpom-demo.go.id', 'jabatan' => 'Pengelola Media & KIE', 'sub' => $subMedsos->id, 'telp' => '0812-0000-0002'],
             ['kode' => 'STAF03', 'nip' => '199303032019031003', 'username' => 'staff_c', 'name' => 'Staff C', 'email' => 'staf.c@bpom-demo.go.id', 'jabatan' => 'Petugas Layanan PPID', 'sub' => $subPpid->id, 'telp' => '0812-0000-0003'],
             ['kode' => 'STAF04', 'nip' => '199604042022032004', 'username' => 'staff_d', 'name' => 'Staff D', 'email' => 'staf.d@bpom-demo.go.id', 'jabatan' => 'Analis Informasi Publik', 'sub' => $subKie->id, 'telp' => '0812-0000-0004'],

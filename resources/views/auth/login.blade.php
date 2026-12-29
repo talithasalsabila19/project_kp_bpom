@@ -25,16 +25,15 @@
             showPw: false,
             forgotOpen: false,
             roleOpen: false,
-            selectedRole: 'staff',
+            selectedRole: '{{ old('selected_role', 'staff') }}',
             roles: [
                 { id: 'admin_sistem', title: 'Admin Sistem — Pengelolaan Aplikasi', desc: 'Manajemen akun, pegawai, master data, anggaran & monitoring' },
                 { id: 'ketua_tim', title: 'Ketua Tim / Pimpinan — Dashboard Eksekutif', desc: 'Monitoring pagu, ACC rencana kerja & validasi jadwal' },
                 { id: 'admin_keuangan', title: 'Admin Keuangan Internal — Pagu & Verifikasi SPJ', desc: 'Master pagu, pembayaran & verifikasi SPJ final' },
-                { id: 'staff', title: 'PIC / Staf Infokom — Portal Kerja Staf', desc: 'Rencana kerja, dinas luar, kelengkapan SPJ & arsip Drive' },
-                { id: 'persuratan', title: 'Petugas Persuratan — Input Nomor ST & SPPD', desc: 'Penerbitan nomor surat tugas & dokumen perjalanan' }
+                { id: 'staff', title: 'Staff — Portal Kerja Staff', desc: 'Rencana kerja, dinas luar, kelengkapan SPJ & arsip Drive' }
             ],
             get activeRole() {
-                return this.roles.find(r => r.id === this.selectedRole) || this.roles[2];
+                return this.roles.find(r => r.id === this.selectedRole) || this.roles[3];
             }
          }">
 
@@ -48,8 +47,7 @@
                     </div>
                     <div class="leading-tight">
                         <p class="text-[13px] font-extrabold tracking-tight text-white">SIKOM</p>
-                        <p class="flex items-center gap-1 text-[10.5px] font-medium text-blue-100">
-                            <span class="h-1.5 w-1.5 rounded-full bg-[#08A956]"></span>
+                        <p class="text-[10.5px] font-medium text-blue-100">
                             BBPOM di Bandar Lampung
                         </p>
                     </div>
@@ -74,8 +72,7 @@
         {{-- Right Login Form Panel --}}
         <div class="flex flex-col justify-center rounded-b-xl bg-white p-7 md:col-span-7 md:rounded-b-none md:rounded-r-xl sm:p-8">
             <div>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#08A956]">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#08A956]"></span>
+                <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#08A956]">
                     Portal Resmi Tim Infokom — TA 2027
                 </span>
                 <h2 class="mt-2.5 text-[20px] font-extrabold tracking-tight text-slate-900">Masuk ke SIKOM</h2>

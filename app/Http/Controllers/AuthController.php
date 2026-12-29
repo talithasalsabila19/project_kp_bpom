@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -25,15 +26,25 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'identity' => ['required', 'string'],
+            'identity' => ['required', 'string', 'max:150'],
             'password' => ['required', 'string'],
+            'selected_role' => ['required', Rule::in(['admin_sistem', 'staff', 'ketua_tim', 'admin_keuangan'])],
         ], [
             'identity.required' => 'NIP, username, atau email dinas wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
+            'selected_role.required' => 'Akses peran terdaftar wajib dipilih.',
+            'selected_role.in' => 'Pilihan peran tidak valid.',
         ]);
 
         $identity = trim($credentials['identity']);
+        $selectedRole = $credentials['selected_role'];
         $remember = $request->boolean('remember');
+
+        if ($identity === '' || $credentials['password'] === '') {
+            return back()
+                ->withInput($request->only('identity', 'selected_role', 'remember'))
+                ->withErrors(['identity' => 'NIP/Email dan kata sandi wajib diisi.']);
+        }
 
         $user = User::with('role')
             ->where('email', $identity)
@@ -44,21 +55,32 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
             return back()
-                ->withInput($request->only('identity', 'remember'))
+                ->withInput($request->only('identity', 'selected_role', 'remember'))
                 ->withErrors(['identity' => 'NIP/Email atau kata sandi tidak sesuai.']);
         }
 
         if (! $user->is_active) {
             return back()
-                ->withInput($request->only('identity'))
-                ->withErrors(['identity' => 'Akun Anda sedang tidak aktif.']);
+                ->withInput($request->only('identity', 'selected_role'))
+                ->withErrors(['identity' => 'Akun Anda sedang tidak aktif. Hubungi Admin Sistem.']);
         }
 
-        if (! in_array($user->role?->name, ['staff', 'admin_sistem'], true)) {
+        $actualRole = $user->role?->name;
+
+        // Pastikan peran yang dipilih pada form login cocok dengan peran asli akun di database
+        if ($actualRole !== $selectedRole) {
             return back()
-                ->withInput($request->only('identity'))
+                ->withInput($request->only('identity', 'selected_role', 'remember'))
                 ->withErrors([
-                    'identity' => 'Pada tahap ini hanya modul Staf/PIC Sub-Kegiatan dan Admin Sistem yang aktif. Dashboard '.($user->role?->display_name ?? 'role tersebut').' disiapkan untuk pengembangan tahap berikutnya.',
+                    'selected_role' => 'Peran yang dipilih tidak sesuai dengan hak akses akun Anda. Silakan pilih peran yang sesuai.',
+                ]);
+        }
+
+        if (! in_array($actualRole, ['staff', 'admin_sistem'], true)) {
+            return back()
+                ->withInput($request->only('identity', 'selected_role'))
+                ->withErrors([
+                    'identity' => 'Pada tahap ini hanya modul Staff dan Admin Sistem yang aktif. Dashboard '.($user->role?->display_name ?? 'role tersebut').' disiapkan untuk pengembangan tahap berikutnya.',
                 ]);
         }
 

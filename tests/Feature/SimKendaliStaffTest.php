@@ -40,6 +40,7 @@ class SimKendaliStaffTest extends TestCase
         $this->post('/login', [
             'identity' => 'salwa@pom.go.id',
             'password' => 'staf12345',
+            'selected_role' => 'staff',
         ])->assertRedirect('/dashboard');
 
         $this->actingAs($staffA)->get('/dashboard')->assertOk()->assertSee('Selamat Datang, Salwa');
@@ -47,7 +48,7 @@ class SimKendaliStaffTest extends TestCase
         $this->actingAs($staffA)->get('/rencana-kerja/tambah')->assertOk()->assertSee('Tambah Rencana Kerja Saya');
         $this->actingAs($staffA)->get('/dinas-luar/tambah')->assertOk()->assertSee('Tambah Jadwal Dinas Luar');
         $this->actingAs($staffA)->get('/dinas-luar/jadwal-saya')->assertOk()->assertSee('Jadwal Dinas Saya');
-        $this->actingAs($staffA)->get('/dinas-luar/kalender-tim')->assertOk()->assertSee('Kalender Dinas Tim');
+        $this->actingAs($staffA)->get('/dinas-luar/kalender-tim')->assertOk()->assertSee('Kalender Kegiatan');
         $this->actingAs($staffA)->get('/spj')->assertOk()->assertSee('Kartu Kendali SPJ');
         $this->actingAs($staffA)->get('/rekap')->assertOk()->assertSee('Rekap Keseluruhan');
         $this->actingAs($staffA)->get('/notifikasi')->assertOk()->assertSee('Pusat Notifikasi');
@@ -58,7 +59,8 @@ class SimKendaliStaffTest extends TestCase
     {
         $this->post('/login', [
             'identity' => 'ketua.infokom@bpom-demo.go.id',
-            'password' => 'password',
+            'password' => 'staf12345',
+            'selected_role' => 'ketua_tim',
         ])->assertSessionHasErrors('identity');
     }
 

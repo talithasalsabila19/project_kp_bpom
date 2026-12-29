@@ -9,7 +9,12 @@ class JadwalPiket extends Model
 {
     protected $table = 'jadwal_piket';
 
-    protected $fillable = ['user_id', 'tanggal', 'shift', 'lokasi_layanan', 'keterangan'];
+    protected $fillable = ['user_id', 'jadwal_layanan_id', 'tanggal', 'shift', 'lokasi_layanan', 'sumber', 'keterangan'];
+
+    public function jadwalLayanan(): BelongsTo
+    {
+        return $this->belongsTo(JadwalLayananPublik::class, 'jadwal_layanan_id');
+    }
 
     protected function casts(): array
     {

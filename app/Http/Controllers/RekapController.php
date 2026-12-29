@@ -177,7 +177,7 @@ class RekapController extends Controller
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
 
-        $filename = 'rekap-sim-kendali-' . $data['periode'] . '-' . $data['tahun'] . '.xlsx';
+        $filename = 'rekap-sikom-' . $data['periode'] . '-' . $data['tahun'] . '.xlsx';
 
         return response()->streamDownload(function () use ($spreadsheet) {
             $writer = new Xlsx($spreadsheet);
@@ -191,7 +191,7 @@ class RekapController extends Controller
     {
         $data = $this->gatherData($request);
         $pdf = Pdf::loadView('rekap.pdf', $data)->setPaper('a4', 'landscape');
-        $filename = 'rekap-sim-kendali-' . $data['periode'] . '-' . $data['tahun'] . '.pdf';
+        $filename = 'rekap-sikom-' . $data['periode'] . '-' . $data['tahun'] . '.pdf';
 
         return $pdf->download($filename);
     }

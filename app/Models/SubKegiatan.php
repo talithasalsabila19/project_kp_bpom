@@ -3,17 +3,40 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SubKegiatan extends Model
 {
     protected $table = 'sub_kegiatan';
 
-    protected $fillable = ['kode', 'nama', 'deskripsi', 'is_active'];
+    protected $fillable = [
+        'parent_id',
+        'kode',
+        'nama',
+        'deskripsi',
+        'klasifikasi_arsip_id',
+        'is_active',
+    ];
 
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id')->orderBy('kode');
+    }
+
+    public function klasifikasiArsip(): BelongsTo
+    {
+        return $this->belongsTo(MasterKlasifikasiArsip::class, 'klasifikasi_arsip_id');
     }
 
     public function users(): HasMany
