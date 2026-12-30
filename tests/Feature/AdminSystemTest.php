@@ -21,7 +21,7 @@ class AdminSystemTest extends TestCase
 
     private function createAdmin(): User
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoStaffSeeder::class);
         $role = Role::query()->where('name', 'admin_sistem')->firstOrFail();
 
         return User::factory()->create([
@@ -56,7 +56,7 @@ class AdminSystemTest extends TestCase
         $this->get('/admin/dashboard')->assertRedirect('/login');
         $this->get('/admin/pegawai')->assertRedirect('/login');
 
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoStaffSeeder::class);
         $staff = User::query()->where('username', 'salwa')->firstOrFail();
 
         foreach ([
@@ -373,5 +373,32 @@ class AdminSystemTest extends TestCase
         ])->assertRedirect('/admin/profil');
 
         $this->assertTrue(Hash::check('new-secure-pass-456', $admin->fresh()->password));
+    }
+
+    public function test_default_database_seeder_loads_only_clean_accounts_and_official_references(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+
+        $this->assertSame(4, Role::query()->count());
+        $this->assertSame(2, User::query()->count());
+        $this->assertSame(46, MasterKlasifikasiArsip::query()->count());
+        $this->assertSame(0, MasterKlasifikasiArsip::query()->whereNotIn('kode_utama', ['OT', 'PM', 'HM'])->count());
+        $this->assertSame(211, MakStruktur::query()->count());
+        $this->assertSame(0, SubKegiatan::query()->count());
+        $this->assertSame(0, IndikatorPk::query()->count());
+
+        $this->post('/login', [
+            'identity' => 'admin.sistem@pom.go.id',
+            'password' => 'admin12345',
+            'selected_role' => 'admin_sistem',
+        ])->assertRedirect('/admin/dashboard');
+
+        auth()->logout();
+
+        $this->post('/login', [
+            'identity' => 'staff@pom.go.id',
+            'password' => 'staf12345',
+            'selected_role' => 'staff',
+        ])->assertRedirect('/dashboard');
     }
 }

@@ -22,7 +22,7 @@ class SimKendaliStaffTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoStaffSeeder::class);
     }
 
     public function test_guest_is_redirected_to_login(): void
