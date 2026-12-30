@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Kendali SPJ &amp; Arsip Drive — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim (Biru + Hijau BPOM) -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <a href="../layanan-publik/KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span>Layanan Publik</span>
+            </a>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary">SINKRONISASI PERAN</span>
+          <p class="font-body text-body-md text-on-surface-variant text-balance">Pantau realisasi anggaran &amp; SPJ yang diverifikasi Admin Keuangan.</p>
+          <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary font-label text-label-sm hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span>Pemantauan Anggaran</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <span>Ruang Kerja Ketua Tim</span>
+          <span>/</span>
+          <span class="text-on-primary">Kartu Kendali SPJ</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">fact_check</span>
+            Kendali Internal • TA 2027
+          </span>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-secondary">KELENGKAPAN BERKAS PASCA-DINAS</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Kartu Kendali SPJ &amp; Kelengkapan Dokumen</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Periksa kelengkapan 6 dokumen SPJ staf melalui Google Drive, atau kirim SPJ untuk sub-kegiatan yang Anda ikuti.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="btn-kirim-spj-ketua-top" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-secondary bg-secondary-container/40 text-secondary hover:bg-secondary-container transition-colors duration-state-change font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span>Kirim SPJ Saya</span>
+            </button>
+            <button type="button" id="btn-unduh-rekap-spj" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span class="font-label text-label-lg">Unduh Rekap SPJ</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Rekap Keseluruhan SPJ Staf & Ketua Tim -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm text-primary">MONITORING KELENGKAPAN DOKUMEN TIM INFOKOM</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Daftar SPJ Diajukan (Staf &amp; Ketua Tim)</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" id="spj-filter-group">
+              <button type="button" data-filter="all" class="spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Semua (4)</button>
+              <button type="button" data-filter="lengkap" class="spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-sm">Dokumen Lengkap 6/6 (1)</button>
+              <button type="button" data-filter="proses" class="spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-sm">Menunggu Kelengkapan (2)</button>
+              <button type="button" data-filter="overdue" class="spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-sm">Overdue &gt;5 Hari (1)</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Kegiatan &amp; PIC</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Sub-Kegiatan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Tgl Pulang</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Kelengkapan Dokumen</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Status Dokumen</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant" id="spj-list-body">
+                <tr class="spj-row hover:bg-surface-container-low" data-status="lengkap">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">KIE Masyarakat Kab. Lampung Tengah</div>
+                    <div class="font-body text-body-md text-on-surface-variant">PIC: Staf B • Drive: Sudah Ditautkan</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Pelaksanaan KIE Masyarakat</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant whitespace-nowrap">09 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="bg-secondary h-2 rounded-full" style="width: 100%;"></div>
+                      </div>
+                      <span class="font-mono text-mono-md text-secondary tabular-nums">6/6 (100%)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Lengkap • Diteruskan ke Admin</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="select-spj-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-primary hover:bg-primary-container font-label text-label-sm whitespace-nowrap" data-role="staf" data-default-label="Lihat Berkas 6/6" data-title="KIE Masyarakat Kab. Lampung Tengah" data-meta="Tanggal Pulang: 09 Januari 2027 • PIC: Staf B • Pelaksanaan KIE Masyarakat" data-badge="Lengkap • Diteruskan ke Admin" data-badge-class="bg-success-container text-on-success-container" data-checked="6" data-drive="https://drive.google.com/drive/folders/arsip-infokom-kie-lamteng-2027">
+                      Lihat Berkas 6/6
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="spj-row bg-primary-container/20 hover:bg-surface-container-low" data-status="proses">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">KIE Masyarakat Kab. Lampung Barat</div>
+                    <div class="font-body text-body-md text-on-surface-variant">PIC: Staf A • Drive: Sudah Ditautkan</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Pelaksanaan KIE Masyarakat</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant whitespace-nowrap">13 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="bg-hijau-bpom h-2 rounded-full" style="width: 33%;"></div>
+                      </div>
+                      <span class="font-mono text-mono-md text-primary tabular-nums">2/6 (33%)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Menunggu Kelengkapan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="select-spj-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm whitespace-nowrap" data-role="staf" data-default-label="Lihat Berkas 2/6" data-title="KIE Masyarakat Kabupaten Lampung Barat" data-meta="Tanggal Pulang: 13 Januari 2027 • PIC: Staf A • Pelaksanaan KIE Masyarakat" data-badge="Menunggu Kelengkapan" data-badge-class="bg-warning-container text-on-warning-container" data-checked="2" data-drive="https://drive.google.com/drive/folders/arsip-infokom-kie-lambar-2027">
+                      Sedang Dibuka
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="spj-row hover:bg-surface-container-low" data-status="proses" id="row-spj-ketua">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Koordinasi &amp; Monitoring KIE Kab. Pesawaran</div>
+                    <div class="font-body text-body-md text-secondary">PIC: Ketua Tim Infokom (Anda) • Drive: Sudah Ditautkan</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Pelaksanaan KIE Masyarakat</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface-variant whitespace-nowrap">20 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="bg-hijau-bpom h-2 rounded-full" style="width: 67%;"></div>
+                      </div>
+                      <span class="font-mono text-mono-md text-primary tabular-nums">4/6 (67%)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Sub-Kegiatan Anda • Proses</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" id="btn-row-ketua" class="select-spj-btn px-gutter-sm py-gutter-xs rounded border border-secondary text-secondary hover:bg-secondary-container font-label text-label-sm whitespace-nowrap" data-role="ketua" data-default-label="Kirim SPJ Saya" data-title="Koordinasi &amp; Monitoring KIE Kab. Pesawaran" data-meta="Tanggal Pulang: 20 Januari 2027 • PIC: Ketua Tim Infokom (Anda) • Pelaksanaan KIE Masyarakat" data-badge="Sub-Kegiatan Anda • Proses" data-badge-class="bg-primary-container text-on-primary-container" data-checked="4" data-drive="https://drive.google.com/drive/folders/arsip-infokom-pesawaran-ketua-2027">
+                      Kirim SPJ Saya
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="spj-row hover:bg-surface-container-low" data-status="overdue">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">KIE Masyarakat Kab. Lampung Selatan</div>
+                    <div class="font-body text-body-md text-on-surface-variant">PIC: Staf D • Drive: Belum Lengkap</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Pelaksanaan KIE Masyarakat</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-error whitespace-nowrap">05 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-20 h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="bg-error h-2 rounded-full" style="width: 50%;"></div>
+                      </div>
+                      <span class="font-mono text-mono-md text-error tabular-nums">3/6 (50%)</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap">Overdue (&gt;5 Hari)</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="select-spj-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-primary hover:bg-primary-container font-label text-label-sm whitespace-nowrap" data-role="staf" data-default-label="Lihat Berkas 3/6" data-title="KIE Masyarakat Kab. Lampung Selatan" data-meta="Tanggal Pulang: 05 Januari 2027 • PIC: Staf D • Pelaksanaan KIE Masyarakat" data-badge="Overdue (&gt;5 Hari)" data-badge-class="bg-error-container text-on-error-container" data-checked="3" data-drive="https://drive.google.com/drive/folders/arsip-infokom-kie-lamsel-2027">
+                      Lihat Berkas 3/6
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Full-Width Detail Berkas SPJ (Lihat Berkas Staf / Kirim SPJ Saya) -->
+        <section id="detail-berkas-panel" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <span id="detail-spj-kicker" class="font-label text-label-sm text-primary">PEMERIKSAAN BERKAS STAF • KELENGKAPAN DOKUMEN</span>
+              <h2 id="detail-spj-title" class="font-headline text-headline-md text-on-surface">KIE Masyarakat Kabupaten Lampung Barat</h2>
+              <p id="detail-spj-meta" class="font-body text-body-md text-on-surface-variant">Tanggal Pulang: 13 Januari 2027 • PIC: Staf A • Pelaksanaan KIE Masyarakat</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="detail-spj-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                Menunggu Kelengkapan
+              </span>
+              <a id="open-drive-link" href="https://drive.google.com/drive/folders/arsip-infokom-kie-lambar-2027" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-primary bg-primary-container/30 text-primary hover:bg-primary-container font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+                <span>Buka Folder Drive</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-surface-container-low">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface">Progres Kelengkapan 6 Dokumen Standar</span>
+              <span id="spj-progress-text" class="font-mono text-mono-md text-primary tabular-nums">2 dari 6 dokumen (33%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+              <div id="spj-progress-bar" class="bg-hijau-bpom h-2.5 rounded-full transition-all duration-surface-enter" style="width: 33%;"></div>
+            </div>
+          </div>
+
+          <!-- 6-Item Checklist -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" checked class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">1. Surat Tugas (ST) yang telah ditandatangani</span>
+              </span>
+              <span class="spj-doc-tag font-mono text-mono-md text-secondary shrink-0">Terunggah</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" checked class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">2. SPPD berstempel dan bertanda tangan pejabat tujuan</span>
+              </span>
+              <span class="spj-doc-tag font-mono text-mono-md text-secondary shrink-0">Terunggah</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">3. Bukti transportasi (tiket, boarding pass, struk BBM/tol)</span>
+              </span>
+              <span class="spj-doc-tag font-label text-label-sm text-on-surface-variant shrink-0">Belum diunggah</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">4. Bukti penginapan / bill hotel (atau Tidak Perlu jika PP)</span>
+              </span>
+              <span class="spj-doc-tag font-label text-label-sm text-on-surface-variant shrink-0">Opsional</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">5. Daftar pengeluaran riil dan kuitansi sesuai ketentuan</span>
+              </span>
+              <span class="spj-doc-tag font-label text-label-sm text-on-surface-variant shrink-0">Menunggu Drive</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm min-w-0">
+                <input type="checkbox" class="spj-check rounded text-primary shrink-0">
+                <span class="font-body text-body-md text-on-surface">6. Laporan hasil perjalanan dinas &amp; dokumentasi foto</span>
+              </span>
+              <span class="spj-doc-tag font-label text-label-sm text-on-surface-variant shrink-0">Menunggu Drive</span>
+            </label>
+          </div>
+
+          <!-- Google Drive Link Input -->
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface">Tautan Folder Google Drive Kegiatan</span>
+              <span class="font-mono text-mono-md text-on-surface-variant">ARSIP INFOKOM 2027 / 02 - Perjalanan Dinas</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <input id="spj-drive-input" type="url" value="https://drive.google.com/drive/folders/arsip-infokom-kie-lambar-2027" class="flex-1 min-w-0 rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md">
+              <button id="save-spj-drive-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">
+                Simpan Tautan
+              </button>
+            </div>
+            <p id="spj-drive-feedback" class="hidden font-body text-body-md text-secondary">Tautan Google Drive berhasil disimpan ke Kartu Kendali SPJ.</p>
+          </div>
+
+          <!-- Footer Actions: Staf Check Mode vs Ketua Send Mode (sama seperti Staf) -->
+          <div id="staf-check-footer" class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex-1 min-w-[260px] flex flex-col gap-gutter-xs">
+              <label for="catatan-ketua" class="font-label text-label-sm text-on-surface-variant">Catatan Kelengkapan Dokumen (Opsional • Verifikasi nominal dilakukan Admin Keuangan)</label>
+              <input id="catatan-ketua" type="text" placeholder="Contoh: Bukti transportasi dan foto dokumentasi sudah sesuai di Drive..." class="w-full rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="return-doc-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-warning bg-warning-container/40 text-on-warning-container hover:bg-warning-container font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_return</span>
+                <span>Kembalikan ke PIC</span>
+              </button>
+              <button id="approve-doc-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                <span>Dokumen Lengkap • Teruskan ke Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ketua-send-footer" class="hidden pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-on-surface-variant">Kirim tautan dokumen SPJ untuk sub-kegiatan yang Anda ikuti langsung ke Admin Keuangan.</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="btn-ketua-draft" type="button" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg">Simpan Draf</button>
+              <button id="btn-ketua-kirim" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>Kirim ke Admin Keuangan</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="doc-action-feedback" class="hidden p-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-sm"></p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const checks = document.querySelectorAll('.spj-check');
+      const docTags = document.querySelectorAll('.spj-doc-tag');
+      const progressText = document.getElementById('spj-progress-text');
+      const progressBar = document.getElementById('spj-progress-bar');
+
+      function updateProgress() {
+        const total = checks.length;
+        let checked = 0;
+        checks.forEach(function (c, idx) {
+          if (c.checked) {
+            checked++;
+            if (docTags[idx]) {
+              docTags[idx].textContent = 'Terunggah';
+              docTags[idx].className = 'spj-doc-tag font-mono text-mono-md text-secondary shrink-0';
+            }
+          } else {
+            if (docTags[idx]) {
+              docTags[idx].textContent = idx === 3 ? 'Opsional' : 'Belum diunggah';
+              docTags[idx].className = 'spj-doc-tag font-label text-label-sm text-on-surface-variant shrink-0';
+            }
+          }
+        });
+        const pct = Math.round((checked / total) * 100);
+        progressText.textContent = checked + ' dari ' + total + ' dokumen (' + pct + '%)';
+        progressBar.style.width = pct + '%';
+      }
+      checks.forEach(function (c) {
+        c.addEventListener('change', updateProgress);
+      });
+
+      const filterBtns = document.querySelectorAll('.spj-filter-btn');
+      const rows = document.querySelectorAll('.spj-row');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label text-label-sm';
+          });
+          btn.className = 'spj-filter-btn px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm';
+          rows.forEach(function (r) {
+            r.style.display = (target === 'all' || r.getAttribute('data-status') === target) ? '' : 'none';
+          });
+        });
+      });
+
+      const selectBtns = document.querySelectorAll('.select-spj-btn');
+      const openDriveLink = document.getElementById('open-drive-link');
+      const kicker = document.getElementById('detail-spj-kicker');
+      const stafFooter = document.getElementById('staf-check-footer');
+      const ketuaFooter = document.getElementById('ketua-send-footer');
+      const docFeedback = document.getElementById('doc-action-feedback');
+      const detailPanel = document.getElementById('detail-berkas-panel');
+
+      function activateRow(btn, shouldScroll) {
+        rows.forEach(function (r) { r.classList.remove('bg-primary-container/20'); });
+        selectBtns.forEach(function (b) {
+          b.textContent = b.getAttribute('data-default-label');
+          if (b.getAttribute('data-role') === 'ketua') {
+            b.className = 'select-spj-btn px-gutter-sm py-gutter-xs rounded border border-secondary text-secondary hover:bg-secondary-container font-label text-label-sm whitespace-nowrap';
+          } else {
+            b.className = 'select-spj-btn px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-primary hover:bg-primary-container font-label text-label-sm whitespace-nowrap';
+          }
+        });
+
+        const row = btn.closest('.spj-row');
+        if (row) row.classList.add('bg-primary-container/20');
+        btn.textContent = 'Sedang Dibuka';
+        btn.className = 'select-spj-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm whitespace-nowrap';
+
+        const role = btn.getAttribute('data-role');
+        if (role === 'ketua') {
+          kicker.textContent = 'KIRIM SPJ SUB-KEGIATAN SAYA • KETUA TIM INFOKOM';
+          kicker.className = 'font-label text-label-sm text-secondary';
+          stafFooter.classList.add('hidden');
+          ketuaFooter.classList.remove('hidden');
+        } else {
+          kicker.textContent = 'PEMERIKSAAN BERKAS STAF • KELENGKAPAN DOKUMEN';
+          kicker.className = 'font-label text-label-sm text-primary';
+          stafFooter.classList.remove('hidden');
+          ketuaFooter.classList.add('hidden');
+        }
+
+        document.getElementById('detail-spj-title').textContent = btn.getAttribute('data-title');
+        document.getElementById('detail-spj-meta').textContent = btn.getAttribute('data-meta');
+        const badge = document.getElementById('detail-spj-badge');
+        badge.textContent = btn.getAttribute('data-badge');
+        badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + btn.getAttribute('data-badge-class');
+        const driveUrl = btn.getAttribute('data-drive');
+        document.getElementById('spj-drive-input').value = driveUrl;
+        if (openDriveLink) openDriveLink.href = driveUrl;
+        const count = parseInt(btn.getAttribute('data-checked'), 10);
+        checks.forEach(function (c, idx) { c.checked = idx < count; });
+        updateProgress();
+        docFeedback.classList.add('hidden');
+
+        if (shouldScroll && detailPanel) {
+          detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      selectBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateRow(btn, true);
+        });
+      });
+
+      const topKetuaBtn = document.getElementById('btn-kirim-spj-ketua-top');
+      const rowKetuaBtn = document.getElementById('btn-row-ketua');
+      if (topKetuaBtn && rowKetuaBtn) {
+        topKetuaBtn.addEventListener('click', function () {
+          activateRow(rowKetuaBtn, true);
+        });
+      }
+
+      document.getElementById('save-spj-drive-btn').addEventListener('click', function () {
+        document.getElementById('spj-drive-feedback').classList.remove('hidden');
+      });
+
+      document.getElementById('approve-doc-btn').addEventListener('click', function () {
+        docFeedback.textContent = 'Dokumen dinyatakan lengkap dan diteruskan ke Admin Keuangan untuk verifikasi nominal.';
+        docFeedback.className = 'p-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-sm';
+      });
+      document.getElementById('return-doc-btn').addEventListener('click', function () {
+        docFeedback.textContent = 'Berkas dikembalikan ke PIC beserta catatan kelengkapan dokumen.';
+        docFeedback.className = 'p-gutter-sm rounded bg-warning-container text-on-warning-container font-label text-label-sm';
+      });
+
+      document.getElementById('btn-ketua-draft').addEventListener('click', function () {
+        docFeedback.textContent = 'Draf kelengkapan SPJ Anda disimpan.';
+        docFeedback.className = 'p-gutter-sm rounded bg-surface-container text-on-surface font-label text-label-sm';
+      });
+      document.getElementById('btn-ketua-kirim').addEventListener('click', function () {
+        docFeedback.textContent = 'SPJ sub-kegiatan Anda berhasil dikirim ke Admin Keuangan untuk verifikasi nominal & anggaran.';
+        docFeedback.className = 'p-gutter-sm rounded bg-success-container text-on-success-container font-label text-label-sm';
+      });
+    })();
+  </script>
+
+
+</body></html>

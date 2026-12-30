@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Dinas Luar (Ketua Tim) — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <a href="../layanan-publik/KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span>Layanan Publik</span>
+            </a>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <a href="DinasLuarDanBentrok.html" class="hover:underline">Dinas Luar</a>
+          <span>/</span>
+          <span class="text-on-primary">Tambah Dinas Luar</span>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">event_available</span>
+          Kendali Internal • TA 2027
+        </span>
+      </header>
+
+      <!-- Main Content -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-primary">PENGAJUAN JADWAL &amp; ESTIMASI DINAS LUAR</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Tambah Jadwal Dinas Luar</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Ketua Tim dapat mencatat jadwal dinas luar untuk dirinya sendiri maupun menugaskan anggota tim.</p>
+          </div>
+          <a href="DinasLuarDanBentrok.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Kembali</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Left 2/3: Formulir Tambah Jadwal Dinas Luar -->
+          <section class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Formulir Jadwal &amp; Estimasi Biaya</h2>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Otorisasi Ketua Tim</span>
+            </div>
+
+            <form class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dl-kegiatan" class="font-label text-label-lg text-on-surface">Nama Kegiatan (Dari Rencana Kerja)</label>
+                <select id="dl-kegiatan" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                  <option value="25000000|Kabupaten Pesawaran" selected>Koordinasi &amp; Monitoring KIE Kab. Pesawaran — (Rencana Kerja #RK-01)</option>
+                  <option value="25000000|Kabupaten Pringsewu">Supervisi &amp; Monitoring KIE Kab. Pringsewu — (Rencana Kerja #RK-02)</option>
+                  <option value="15000000|Kabupaten Lampung Barat">KIE Masyarakat Kabupaten Lampung Barat — (Rencana Kerja #RK-03)</option>
+                  <option value="15000000|Kabupaten Lampung Selatan">KIE Masyarakat Kabupaten Lampung Selatan — (Rencana Kerja #RK-04)</option>
+                  <option value="8000000|Kota Metro">Rapat Koordinasi Lintas Sektor Kota Metro — (Rencana Kerja #RK-05)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dl-subkegiatan" class="font-label text-label-lg text-on-surface">Sub-Kegiatan Anggaran (Rujukan Pagu)</label>
+                <select id="dl-subkegiatan" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                  <option value="25000000" selected>Pelaksanaan KIE Masyarakat</option>
+                  <option value="15000000">Pengelolaan Media Sosial dan Kehumasan</option>
+                  <option value="8000000">Layanan Pengaduan dan PPID</option>
+                  <option value="4000000">Rapat Koordinasi</option>
+                </select>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm mt-gutter-xs p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Sisa Pagu Saat Ini</span>
+                    <p id="dl-sisa-sekarang" class="font-mono text-mono-md text-on-surface tabular-nums">Rp25.000.000</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Estimasi Pengajuan Ini</span>
+                    <p id="dl-estimasi-potong" class="font-mono text-mono-md text-primary tabular-nums">- Rp4.000.000</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Proyeksi Sisa Pagu</span>
+                    <p id="dl-proyeksi-sisa" class="font-mono text-mono-md text-secondary tabular-nums">Rp21.000.000</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-tujuan" class="font-label text-label-lg text-on-surface">Kabupaten / Kota Tujuan</label>
+                  <input id="dl-tujuan" type="text" value="Kabupaten Pesawaran" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-berangkat" class="font-label text-label-lg text-on-surface">Tanggal Berangkat</label>
+                  <input id="dl-berangkat" type="date" value="2027-01-15" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-pulang" class="font-label text-label-lg text-on-surface">Tanggal Pulang</label>
+                  <input id="dl-pulang" type="date" value="2027-01-16" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs relative" id="staff-dropdown-wrapper">
+                <span class="font-label text-label-lg text-on-surface">Personel yang Bertugas (Ketua &amp; Staf)</span>
+                <button type="button" id="staff-trigger" aria-expanded="false" aria-controls="staff-menu" class="w-full min-h-11 px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface flex items-center justify-between gap-gutter-sm text-left hover:border-primary focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+                  <span id="staff-summary" class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Ketua Tim 1 — PIC</span>
+                    <span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Staf B (STF002)</span>
+                  </span>
+                  <span class="flex items-center gap-gutter-xs shrink-0">
+                    <span id="staff-count-badge" class="font-mono text-label-sm text-secondary">2 dipilih</span>
+                    <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+                  </span>
+                </button>
+
+                <!-- Popover Dropdown Multi-Pilih Personel -->
+                <div id="staff-menu" hidden class="absolute left-0 right-0 top-full mt-gutter-xs z-20 rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-sm shadow-lg flex flex-col gap-gutter-xs max-h-72 overflow-y-auto">
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Ketua Tim 1 — PIC" checked>
+                    <span>Ketua Tim 1 — PIC</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Ketua Tim 2">
+                    <span>Ketua Tim 2</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf A (STF001)">
+                    <span>Staf A (STF001)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf B (STF002)" checked>
+                    <span>Staf B (STF002)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf C (STF003)">
+                    <span>Staf C (STF003)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf D (STF004)">
+                    <span>Staf D (STF004)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf E (STF005)">
+                    <span>Staf E (STF005)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf F (STF006)">
+                    <span>Staf F (STF006)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/50 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="staff-checkbox rounded text-secondary border-secondary/60" value="Staf G (STF007)">
+                    <span>Staf G (STF007)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-estimasi-orang" class="font-label text-label-lg text-on-surface">Estimasi Biaya per Orang</label>
+                  <input id="dl-estimasi-orang" type="text" value="Rp2.000.000" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md tabular-nums">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-estimasi-total" class="font-label text-label-lg text-on-surface">Total Estimasi Kebutuhan (2 Orang)</label>
+                  <input id="dl-estimasi-total" type="text" value="Rp4.000.000" readonly class="rounded border-outline-variant bg-surface-container-low text-primary font-mono text-mono-md tabular-nums">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-status-st" class="font-label text-label-lg text-on-surface">Status Surat Tugas (ST)</label>
+                  <select id="dl-status-st" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                    <option value="menyusul" selected>Menyusul (Proses Tanda Tangan Kepala Balai)</option>
+                    <option value="tersedia">Tersedia (Sudah Ada Nomor ST dari SRIKANDI)</option>
+                  </select>
+                  <span class="font-label text-label-sm text-on-surface-variant">Kegiatan tetap dapat dicatat dan dijalankan meskipun ST menyusul.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="dl-catatan" class="font-label text-label-lg text-on-surface">Dasar Penugasan / Catatan Kegiatan</label>
+                  <input id="dl-catatan" type="text" value="Koordinasi &amp; monitoring langsung pelaksanaan KIE masyarakat bersama Dinas Kesehatan setempat" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                </div>
+              </div>
+
+              <div class="p-gutter-md rounded bg-primary-container text-on-primary-container font-body text-body-md">
+                <strong>Aturan Penugasan &amp; Bentrok:</strong> Hanya Ketua Tim yang dapat memilih dan mengganti personel dinas luar. Jika staf sudah memiliki dinas luar bersurat tugas di hari yang sama, sistem memberi peringatan agar Ketua dapat mengganti atau menyesuaikan personel.
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm">
+                <a href="DinasLuarDanBentrok.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">Batal</a>
+                <a href="KetuaTambahDinasLuarBerhasil.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">Simpan &amp; Terbitkan Jadwal Dinas</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right 1/3: Jadwal Dinas Ketua Tim -->
+          <aside class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">Jadwal Dinas Saya</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">Ketua Tim</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="KetuaDetailDinasLuarLambar.html" class="p-gutter-md rounded bg-surface-container-low border border-outline-variant hover:border-primary flex flex-col gap-gutter-xs transition-colors">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-on-surface-variant">12–13 Jan 2027</span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Disetujui Ketua</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">KIE Masyarakat Kab. Lampung Barat</p>
+                <p class="font-body text-body-md text-on-surface-variant">3 personel • Estimasi Rp6.000.000</p>
+              </a>
+
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-on-surface-variant">15–16 Jan 2027</span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal • ST Ada</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">Koordinasi &amp; Monitoring KIE Pesawaran</p>
+                <p class="font-mono text-mono-md text-on-surface-variant">Ketua Tim (PIC), Staf B • ST-002/2027</p>
+              </div>
+
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-on-surface-variant">04–05 Feb 2027</span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Direncanakan</span>
+                </div>
+                <p class="font-title text-title-md text-on-surface">Supervisi &amp; Monitoring KIE Pringsewu</p>
+                <p class="font-body text-body-md text-on-surface-variant">2 personel • Estimasi Rp4.000.000</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const kegiatanSelect = document.getElementById('dl-kegiatan');
+      const tujuanInput = document.getElementById('dl-tujuan');
+      const subSelect = document.getElementById('dl-subkegiatan');
+      const sisaEl = document.getElementById('dl-sisa-sekarang');
+      const potongEl = document.getElementById('dl-estimasi-potong');
+      const proyeksiEl = document.getElementById('dl-proyeksi-sisa');
+      const totalInput = document.getElementById('dl-estimasi-total');
+      const personChecks = document.querySelectorAll('.staff-checkbox');
+      const staffWrapper = document.getElementById('staff-dropdown-wrapper');
+      const staffTrigger = document.getElementById('staff-trigger');
+      const staffMenu = document.getElementById('staff-menu');
+      const staffSummary = document.getElementById('staff-summary');
+      const staffCountBadge = document.getElementById('staff-count-badge');
+
+      function updateStaffSummary() {
+        const selected = Array.from(personChecks).filter(c => c.checked).map(c => c.value);
+        if (staffCountBadge) {
+          staffCountBadge.textContent = selected.length + ' dipilih';
+        }
+        if (staffSummary) {
+          if (selected.length === 0) {
+            staffSummary.innerHTML = '<span class="font-body text-body-md text-on-surface-variant">Pilih personel yang bertugas...</span>';
+          } else {
+            staffSummary.innerHTML = selected.map(name =>
+              '<span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">' + name + '</span>'
+            ).join('');
+          }
+        }
+      }
+
+      if (staffTrigger && staffMenu) {
+        staffTrigger.addEventListener('click', function () {
+          const isOpen = !staffMenu.hidden;
+          staffMenu.hidden = isOpen;
+          staffTrigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (staffWrapper && !staffWrapper.contains(e.target)) {
+            staffMenu.hidden = true;
+            staffTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function formatRp(n) {
+        const abs = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return (n < 0 ? '-Rp' : 'Rp') + abs;
+      }
+
+      function recalc() {
+        const sisa = parseInt(subSelect.value, 10) || 0;
+        const count = Array.from(personChecks).filter(c => c.checked).length || 1;
+        const estimasi = count * 2000000;
+        const proyeksi = sisa - estimasi;
+        sisaEl.textContent = formatRp(sisa);
+        potongEl.textContent = '- ' + formatRp(estimasi);
+        totalInput.value = formatRp(estimasi);
+        totalInput.previousElementSibling.textContent = 'Total Estimasi Kebutuhan (' + count + ' Orang)';
+        if (proyeksi < 0) {
+          proyeksiEl.textContent = formatRp(proyeksi) + ' (Melebihi Sisa)';
+          proyeksiEl.className = 'font-mono text-mono-md text-error tabular-nums';
+        } else {
+          proyeksiEl.textContent = formatRp(proyeksi);
+          proyeksiEl.className = 'font-mono text-mono-md text-secondary tabular-nums';
+        }
+      }
+
+      if (kegiatanSelect) {
+        kegiatanSelect.addEventListener('change', function () {
+          const parts = (kegiatanSelect.value || '').split('|');
+          if (parts[0]) subSelect.value = parts[0];
+          if (parts[1] && tujuanInput) tujuanInput.value = parts[1];
+          recalc();
+        });
+      }
+
+      subSelect.addEventListener('change', recalc);
+      personChecks.forEach(c => c.addEventListener('change', function () {
+        updateStaffSummary();
+        recalc();
+      }));
+      updateStaffSummary();
+      recalc();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rencana Kerja — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim (Biru + Hijau BPOM) -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <a href="../layanan-publik/KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span>Layanan Publik</span>
+            </a>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary">SINKRONISASI PERAN</span>
+          <p class="font-body text-body-md text-on-surface-variant text-balance">Pantau realisasi anggaran &amp; SPJ yang diverifikasi Admin Keuangan.</p>
+          <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary font-label text-label-sm hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span>Pemantauan Anggaran</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <span>Ruang Kerja Ketua Tim</span>
+          <span>/</span>
+          <span class="text-on-primary">Rencana Kerja &amp; Indikator PK</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">assignment</span>
+            Kendali Internal • TA 2027
+          </span>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-secondary">TARGET KINERJA TIM INFOKOM</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Rencana Kerja &amp; Indikator PK</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Pemantauan target harian, mingguan, bulanan, triwulanan, kode arsip BPOM, dan bukti dukung Drive</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="KetuaTambahRencanaKerja.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Rencana Kerja</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Ringkasan Indikator PK & Rekap Otomatis Triwulanan -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface-variant whitespace-nowrap" data-design-text-token="title-md">Capaian Rencana TW I</h2>
+              <span class="w-8 h-8 rounded bg-secondary-container/70 text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-lg text-secondary tabular-nums whitespace-nowrap" data-design-text-token="headline-lg">68%</p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">15 dari 22 kegiatan berbukti dukung</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface-variant whitespace-nowrap" data-design-text-token="title-md">Indikator PK Aktif</h2>
+              <span class="w-8 h-8 rounded bg-primary-container/60 text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flag</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-lg">4 Sasaran</p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">KIE, Medsos/Humas, PPID, &amp; Pelaporan</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface-variant whitespace-nowrap" data-design-text-token="title-md">Kegiatan Tertunda</h2>
+              <span class="w-8 h-8 rounded bg-warning-container/70 text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hourglass_top</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-lg text-warning tabular-nums whitespace-nowrap" data-design-text-token="headline-lg">2 Item</p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Menunggu tautan bukti dukung Drive</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Persetujuan Usulan Rencana Kerja Staf -->
+        <section class="bg-surface-container-lowest border border-warning/50 rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning text-title-lg" aria-hidden="true">pending_actions</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Usulan Rencana Kerja Staf (Menunggu ACC Ketua)</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Setujui (ACC) atau kembalikan usulan rencana kerja yang diajukan oleh staf sebelum masuk daftar aktif.</p>
+              </div>
+            </div>
+            <span id="rk-acc-count" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">2 Menunggu ACC</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article class="rk-acc-card p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-primary">IK.01.02 • Bulanan (Feb 2027)</span>
+                  <span class="rk-acc-status inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu ACC</span>
+                </div>
+                <h3 class="font-title text-title-md text-primary">
+                  <a href="KetuaDetailUsulanRencanaKerja.html" class="hover:underline inline-flex items-center gap-1">
+                    <span>KIE Keamanan Pangan Kab. Tanggamus</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </h3>
+                <p class="font-body text-body-md text-on-surface-variant">Diajukan oleh: <strong>Staf A (PIC)</strong> • Kode Arsip: HM.01.01</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+                <button type="button" class="btn-rk-acc flex-1 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                  <span>ACC / Setujui</span>
+                </button>
+                <button type="button" class="btn-rk-tolak flex-1 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded border border-error text-error hover:bg-error-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">cancel</span>
+                  <span>Revisi / Tolak</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rk-acc-card p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-primary">IK.02.01 • Mingguan (Mgg 3 Jan)</span>
+                  <span class="rk-acc-status inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu ACC</span>
+                </div>
+                <h3 class="font-title text-title-md text-on-surface">Podcast Edukasi Obat Tradisional</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Diajukan oleh: <strong>Staf B (PIC)</strong> • Kode Arsip: HM.02.04</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+                <button type="button" class="btn-rk-acc flex-1 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                  <span>ACC / Setujui</span>
+                </button>
+                <button type="button" class="btn-rk-tolak flex-1 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded border border-error text-error hover:bg-error-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">cancel</span>
+                  <span>Revisi / Tolak</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Filter Periode & Tabel Rencana Kerja -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filter Periode Rencana Kerja">
+              <button type="button" data-period="all" class="rk-tab px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Semua Periode</button>
+              <button type="button" data-period="Harian" class="rk-tab px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg">Harian</button>
+              <button type="button" data-period="Mingguan" class="rk-tab px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg">Mingguan</button>
+              <button type="button" data-period="Bulanan" class="rk-tab px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg">Bulanan</button>
+              <button type="button" data-period="Triwulanan" class="rk-tab px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg">Triwulanan</button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <select aria-label="Filter Indikator PK" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                <option>Semua Indikator PK (2027)</option>
+                <option>IK.01.02 — Pelaksanaan KIE Masyarakat</option>
+                <option>IK.02.01 — Publikasi Media Sosial &amp; Kehumasan</option>
+                <option>IK.03.01 — Layanan Pengaduan &amp; PPID</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Kegiatan &amp; Indikator PK</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Periode</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Kode Arsip BPOM</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">PIC</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Status</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Bukti Dukung Drive</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="rk-row" data-row-period="Harian">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Pemantauan Isu Media &amp; Klarifikasi Hoaks Harian</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.02.01 • Target: Laporan Harian</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Harian (12 Jan 2027)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">HM.02.01</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf C</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berjalan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                      <span>Buka Folder Drive</span>
+                    </a>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Harian">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Pencatatan Layanan Informasi &amp; Pengaduan Loket</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.03.01 • Target: Rekap Harian</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Harian (12 Jan 2027)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">OT.01.02</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf A</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Selesai</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:underline">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      <span>Bukti Terverifikasi</span>
+                    </a>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Bulanan">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Koordinasi &amp; Monitoring KIE Kab. Pesawaran</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.01.02 • Target: 24 Kegiatan/Tahun</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Bulanan (Jan 2027)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">HM.01.02</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Ketua Tim</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Disetujui</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_to_drive</span>
+                      <span>Tautkan Drive</span>
+                    </a>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Bulanan">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">KIE Keamanan Pangan Kab. Lampung Barat</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.01.02 • Target: 24 Kegiatan/Tahun</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Bulanan (Jan 2027)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">HM.01.01</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf A</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berjalan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                      <span>Buka Folder Drive</span>
+                    </a>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Mingguan">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Produksi Konten Edukasi Obat &amp; Kosmetik</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.02.01 • Target: 4 Konten/Minggu</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Mingguan (Mgg 2 Jan)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">HM.02.03</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf D</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Selesai</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:underline">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      <span>Bukti Terverifikasi</span>
+                    </a>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Triwulanan">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Rekap Layanan Pengaduan &amp; PPID TW I</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.03.01 • Target: 100% Tindak Lanjut</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Triwulanan (TW I)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">OT.02.01</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf E</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Tertunda</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="font-label text-label-sm text-on-surface-variant">Belum ada tautan</span>
+                  </td>
+                </tr>
+
+                <tr class="rk-row" data-row-period="Bulanan">
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="font-title text-title-md text-on-surface">Rapat Koordinasi Lintas Sektor Kota Metro</div>
+                    <div class="font-mono text-mono-md text-on-surface-variant">IK.01.02 • Target: 24 Kegiatan/Tahun</div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Bulanan (Jan 2027)</td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface">OT.01.04</td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md">Staf F</td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm">Belum Mulai</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="font-label text-label-sm text-on-surface-variant">Belum ada tautan</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.rk-tab');
+      const rows = document.querySelectorAll('.rk-row');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const period = tab.getAttribute('data-period');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.className = active
+              ? 'rk-tab px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg'
+              : 'rk-tab px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+          });
+          rows.forEach(function (row) {
+            if (period === 'all' || row.getAttribute('data-row-period') === period) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      function updateAccCount() {
+        const pending = document.querySelectorAll('.rk-acc-status').length;
+        let menunggu = 0;
+        document.querySelectorAll('.rk-acc-status').forEach(function (s) {
+          if (s.textContent.trim() === 'Menunggu ACC') menunggu++;
+        });
+        const badge = document.getElementById('rk-acc-count');
+        if (badge) badge.textContent = menunggu + ' Menunggu ACC';
+      }
+
+      document.querySelectorAll('.rk-acc-card').forEach(function (card) {
+        const statusEl = card.querySelector('.rk-acc-status');
+        const btnAcc = card.querySelector('.btn-rk-acc');
+        const btnTolak = card.querySelector('.btn-rk-tolak');
+        if (btnAcc) {
+          btnAcc.addEventListener('click', function () {
+            statusEl.textContent = 'Disetujui Ketua';
+            statusEl.className = 'rk-acc-status inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+            updateAccCount();
+          });
+        }
+        if (btnTolak) {
+          btnTolak.addEventListener('click', function () {
+            statusEl.textContent = 'Perlu Revisi';
+            statusEl.className = 'rk-acc-status inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+            updateAccCount();
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

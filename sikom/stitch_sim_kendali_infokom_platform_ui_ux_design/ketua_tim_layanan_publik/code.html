@@ -1,0 +1,1057 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Publik (Ketua Tim) — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+                <span>Layanan Publik</span>
+              </a>
+              <div class="pl-gutter-md flex flex-col gap-0.5 border-l-2 border-primary/30 ml-gutter-sm">
+                <button type="button" data-tab="tatap-muka" class="sidebar-subtab text-left px-gutter-sm py-1.5 rounded bg-primary-container/60 text-on-primary-container font-label text-label-sm transition-colors">
+                  Petugas Layanan Tatap Muka
+                </button>
+                <button type="button" data-tab="cmb" class="sidebar-subtab text-left px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm transition-colors">
+                  Petugas Layanan CMB
+                </button>
+                <button type="button" data-tab="mpp" class="sidebar-subtab flex items-center justify-between text-left px-gutter-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-sm transition-colors">
+                  <span>Petugas Layanan MPP</span>
+                  <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono text-label-sm">4</span>
+                </button>
+              </div>
+            </div>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary">PENGAWASAN JADWAL</span>
+          <p class="font-body text-body-md text-on-surface-variant text-balance">Pastikan petugas piket tidak bentrok dengan jadwal dinas luar atau rapat tim.</p>
+          <a href="../dinas-luar/DinasLuarDanBentrok.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary font-label text-label-sm hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">event_busy</span>
+            <span>Cek Jadwal Dinas Luar</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <span>Ruang Kerja Ketua Tim</span>
+          <span>/</span>
+          <span class="text-on-primary">Layanan Publik</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+            <span class="tabular-nums">Periode Mingguan • 12–16 Jan 2027</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Page Heading -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-secondary">PENJADWALAN &amp; PENUGASAN PETUGAS</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Manajemen Jadwal Layanan Publik</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Atur jadwal mingguan, tambah jadwal baru, ganti petugas saat bentrok, dan pantau 4 lokasi MPP sesuai jadwal resmi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="btn-open-add" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span>Tambah Jadwal</span>
+            </button>
+            <button type="button" id="btn-open-assign" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span>Atur / Ganti Petugas</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Inline Form Tambah Jadwal Baru (Tatap Muka / CMB) -->
+        <section id="add-schedule-panel" hidden class="bg-surface-container-lowest border-2 border-secondary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-secondary">TAMBAH JADWAL MINGGUAN</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Tambah Jadwal Petugas Layanan</h2>
+            </div>
+            <button type="button" id="btn-close-add" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Jenis Layanan</span>
+              <select id="add-type" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                <option value="tatap-muka">Petugas Layanan Tatap Muka</option>
+                <option value="cmb">Petugas Layanan CMB</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Periode Minggu</span>
+              <select id="add-week" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                <option value="12–16 Januari 2027">12–16 Januari 2027</option>
+                <option value="19–23 Januari 2027">19–23 Januari 2027</option>
+                <option value="26–30 Januari 2027">26–30 Januari 2027</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Hari &amp; Tanggal</span>
+              <input id="add-day" type="text" value="Senin, 19 Jan 2027" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Jam Layanan</span>
+              <input id="add-hours" type="text" value="08.00–16.00 WIB" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Pilih Petugas (Master Pegawai)</span>
+              <select id="add-officer" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                <option value="Mas Tri">Mas Tri</option>
+                <option value="Ambar">Ambar</option>
+                <option value="Staf A (PIC)">Staf A (PIC)</option>
+                <option value="Staf B">Staf B</option>
+                <option value="Staf C">Staf C</option>
+                <option value="Staf D">Staf D</option>
+                <option value="Staf E">Staf E</option>
+              </select>
+            </label>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button type="button" id="btn-cancel-add" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg text-on-surface">Batal</button>
+            <button type="button" id="btn-save-add" class="px-gutter-md py-gutter-sm rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-lg">Simpan Jadwal Baru</button>
+          </div>
+        </section>
+
+        <!-- Conflict Warning Banner -->
+        <section id="conflict-banner" class="p-gutter-md rounded-md bg-warning-container/60 border border-warning/40 flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning text-title-lg mt-0.5" aria-hidden="true">warning</span>
+            <div>
+              <p class="font-title text-title-md text-on-warning-container">1 Potensi Bentrok Jadwal Petugas Terdeteksi</p>
+              <p class="font-body text-body-md text-on-surface"><strong>Staf A (PIC)</strong> terjadwal piket <strong>Petugas Layanan Tatap Muka</strong> (12 Jan 2027), namun sedang bertugas <strong>Dinas Luar KIE Lampung Barat</strong> (12–13 Jan 2027).</p>
+            </div>
+          </div>
+          <button type="button" id="btn-quick-swap" class="px-gutter-md py-gutter-xs rounded bg-warning text-on-primary hover:bg-primary font-label text-label-sm transition-colors">
+            Ganti ke Petugas Cadangan
+          </button>
+        </section>
+
+        <!-- 3 Submenu Tabs -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Kategori Layanan Publik">
+              <button type="button" role="tab" aria-selected="true" data-tab="tatap-muka" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                <span>Petugas Layanan Tatap Muka</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="cmb" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+                <span>Petugas Layanan CMB</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="mpp" class="tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_city</span>
+                <span>Petugas Layanan MPP</span>
+              </button>
+            </div>
+            <label class="flex items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Periode:</span>
+              <select id="select-periode-minggu" class="rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-1 font-label text-label-sm text-on-surface">
+                <option value="Minggu ke-2 • 12–16 Jan 2027">Minggu ke-2 • 12–16 Jan 2027</option>
+                <option value="Minggu ke-3 • 19–23 Jan 2027">Minggu ke-3 • 19–23 Jan 2027</option>
+                <option value="Minggu ke-1 • 5–9 Jan 2027">Minggu ke-1 • 5–9 Jan 2027</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Panel 1: Petugas Layanan Tatap Muka -->
+          <div id="panel-tatap-muka" class="tab-panel flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Jadwal Petugas Layanan Tatap Muka</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Loket Pelayanan Informasi &amp; Pengaduan Masyarakat — Kantor BBPOM di Bandar Lampung.</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">5 Hari Kerja • 2 Shift/Hari</span>
+            </div>
+
+            <div class="overflow-x-auto border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Hari &amp; Tanggal</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Waktu Piket</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Utama</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Cadangan</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Status Jadwal</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-tatap-muka" class="divide-y divide-outline-variant">
+                  <tr id="row-tm-senin" class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Senin, 12 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell" id="tm-senin-utama">Staf A (PIC)</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf D</td>
+                    <td class="px-gutter-md py-gutter-md status-cell" id="tm-senin-status">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Bentrok Dinas Luar</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Senin, 12 Jan 2027" data-target="Senin, 12 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Senin, 12 Jan 2027" data-target="Senin, 12 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Selasa, 13 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Ambar</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf E</td>
+                    <td class="px-gutter-md py-gutter-md status-cell">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Selasa, 13 Jan 2027" data-target="Selasa, 13 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Selasa, 13 Jan 2027" data-target="Selasa, 13 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Rabu, 14 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf D</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf B</td>
+                    <td class="px-gutter-md py-gutter-md status-cell">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Rabu, 14 Jan 2027" data-target="Rabu, 14 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Rabu, 14 Jan 2027" data-target="Rabu, 14 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Kamis, 15 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf E</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Ambar</td>
+                    <td class="px-gutter-md py-gutter-md status-cell">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Kamis, 15 Jan 2027" data-target="Kamis, 15 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Kamis, 15 Jan 2027" data-target="Kamis, 15 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Jumat, 16 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.30 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf B</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf C</td>
+                    <td class="px-gutter-md py-gutter-md status-cell">
+                      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Jumat, 16 Jan 2027" data-target="Jumat, 16 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Jumat, 16 Jan 2027" data-target="Jumat, 16 Jan 2027 — Tatap Muka">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 2: Petugas Layanan CMB -->
+          <div id="panel-cmb" class="tab-panel flex flex-col gap-gutter-md" hidden>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Jadwal Petugas Layanan CMB</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Penugasan petugas piket Layanan CMB untuk respon konsultasi, informasi produk, dan tindak lanjut layanan.</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Piket Harian • Layanan CMB</span>
+            </div>
+
+            <div class="overflow-x-auto border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Hari &amp; Tanggal</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Shift Layanan CMB</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Bertugas</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Pendamping</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Status</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-cmb" class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Senin, 12 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Ambar</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf E</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Senin, 12 Jan 2027" data-target="Senin, 12 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Senin, 12 Jan 2027" data-target="Senin, 12 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Selasa, 13 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf D</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf E</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Selasa, 13 Jan 2027" data-target="Selasa, 13 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Selasa, 13 Jan 2027" data-target="Selasa, 13 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Rabu, 14 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf A (PIC)</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Ambar</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Rabu, 14 Jan 2027" data-target="Rabu, 14 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Rabu, 14 Jan 2027" data-target="Rabu, 14 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Kamis, 15 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf B</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf D</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Kamis, 15 Jan 2027" data-target="Kamis, 15 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Kamis, 15 Jan 2027" data-target="Kamis, 15 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Jumat, 16 Jan 2027</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–16.30 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf C</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Ambar</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal Jumat, 16 Jan 2027" data-target="Jumat, 16 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal Jumat, 16 Jan 2027" data-target="Jumat, 16 Jan 2027 — Layanan CMB">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 3: Petugas Layanan MPP (4 Lokasi MPP) -->
+          <div id="panel-mpp" class="tab-panel flex flex-col gap-gutter-md" hidden>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Jadwal Petugas Layanan MPP (Mal Pelayanan Publik)</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Template jadwal tetap BBPOM di Bandar Lampung pada 4 lokasi MPP. Ketua cukup memilih lokasi dan menentukan/mengganti petugas.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" class="mpp-filter px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm" data-mpp="all">Semua Lokasi (4)</button>
+                <button type="button" class="mpp-filter px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-mpp="MPP Bandar Lampung">MPP Bandar Lampung</button>
+                <button type="button" class="mpp-filter px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-mpp="MPP Metro">MPP Metro</button>
+                <button type="button" class="mpp-filter px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-mpp="MPP Lampung Selatan">MPP Lampung Selatan</button>
+                <button type="button" class="mpp-filter px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-mpp="MPP Lampung Tengah">MPP Lampung Tengah</button>
+              </div>
+            </div>
+
+            <div class="p-gutter-sm rounded bg-primary-container/40 border border-primary/20 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">event_repeat</span>
+              <p class="font-body text-body-md text-on-surface"><strong>Template Jadwal Tetap MPP Aktif:</strong> Hari, frekuensi, dan jam layanan mengikuti jadwal resmi BBPOM di Bandar Lampung — tidak perlu input ulang dari awal.</p>
+            </div>
+
+            <!-- 4 Lokasi MPP Cards (Jadwal Resmi BBPOM) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="mpp-card bg-surface-container-low/60 border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm" data-mpp="MPP Bandar Lampung">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-primary">1. MPP KOTA BANDAR LAMPUNG</span>
+                    <h3 class="font-title text-title-lg text-on-surface">MPP Bandar Lampung</h3>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">2x / Minggu</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-xs font-body text-body-md">
+                  <div class="flex items-center gap-1.5 text-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">calendar_today</span>
+                    <span>Setiap Rabu &amp; Kamis</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-mono-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
+                    <span>09.00–15.00 WIB</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Jl. Dr. Susilo No. 02, Kel. Sumur Batu, Kec. Teluk Betung Utara, Kota Bandar Lampung</p>
+              </article>
+
+              <article class="mpp-card bg-surface-container-low/60 border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm" data-mpp="MPP Metro">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-secondary">2. MPP KOTA METRO</span>
+                    <h3 class="font-title text-title-lg text-on-surface">MPP Metro</h3>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">2x / Bulan</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-xs font-body text-body-md">
+                  <div class="flex items-center gap-1.5 text-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">calendar_today</span>
+                    <span>Setiap hari Rabu</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-mono-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">schedule</span>
+                    <span>09.00–15.00 WIB</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Jl. AH Nasution No. 7, Imopuro, Kec. Metro Pusat, Kota Metro, Lampung 34124</p>
+              </article>
+
+              <article class="mpp-card bg-surface-container-low/60 border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm" data-mpp="MPP Lampung Selatan">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-secondary">3. MPP KAB. LAMPUNG SELATAN</span>
+                    <h3 class="font-title text-title-lg text-on-surface">MPP Lampung Selatan</h3>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">2x / Bulan</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-xs font-body text-body-md">
+                  <div class="flex items-center gap-1.5 text-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">calendar_today</span>
+                    <span>Setiap hari Kamis</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-mono-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">schedule</span>
+                    <span>08.00–15.00 WIB</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Jl. Lintas Sumatra, Simpang Fajar, Kedaton, Kec. Kalianda, Kab. Lampung Selatan</p>
+              </article>
+
+              <article class="mpp-card bg-surface-container-low/60 border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm" data-mpp="MPP Lampung Tengah">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-sm text-primary">4. MPP KAB. LAMPUNG TENGAH</span>
+                    <h3 class="font-title text-title-lg text-on-surface">MPP Lampung Tengah</h3>
+                  </div>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">1x / Bulan</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-xs font-body text-body-md">
+                  <div class="flex items-center gap-1.5 text-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">calendar_today</span>
+                    <span>Setiap hari Selasa</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-mono-md text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">schedule</span>
+                    <span>09.00–15.00 WIB</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">Jl. Raya Padang Ratu No. 999, Gn. Sugih, Kec. Gn. Sugih, Kab. Lampung Tengah, Lampung</p>
+              </article>
+            </div>
+
+            <div class="overflow-x-auto border border-outline-variant rounded">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Lokasi MPP</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Frekuensi</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Hari Layanan</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Jam Layanan</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Ditugaskan</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Status</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="mpp-row hover:bg-surface-container-low transition-colors" data-mpp="MPP Bandar Lampung">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-primary">MPP Bandar Lampung</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">2 kali / seminggu</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Rabu &amp; Kamis (14–15 Jan 2027)</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">09.00–15.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf E &amp; Ambar</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal MPP Bandar Lampung" data-target="MPP Bandar Lampung (Rabu &amp; Kamis)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal MPP Bandar Lampung" data-target="MPP Bandar Lampung (Rabu &amp; Kamis)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="mpp-row hover:bg-surface-container-low transition-colors" data-mpp="MPP Metro">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-primary">MPP Metro</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">2 kali / sebulan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Rabu (14 Jan 2027)</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">09.00–15.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf D</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal MPP Metro" data-target="MPP Metro (Setiap Rabu)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal MPP Metro" data-target="MPP Metro (Setiap Rabu)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="mpp-row hover:bg-surface-container-low transition-colors" data-mpp="MPP Lampung Selatan">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-primary">MPP Lampung Selatan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">2 kali / sebulan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Kamis (15 Jan 2027)</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">08.00–15.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf A (PIC)</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal MPP Lampung Selatan" data-target="MPP Lampung Selatan (Setiap Kamis)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal MPP Lampung Selatan" data-target="MPP Lampung Selatan (Setiap Kamis)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="mpp-row hover:bg-surface-container-low transition-colors" data-mpp="MPP Lampung Tengah">
+                    <td class="px-gutter-md py-gutter-md font-title text-title-md text-primary">MPP Lampung Tengah</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">1 kali / sebulan</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">Selasa (13 Jan 2027)</td>
+                    <td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">09.00–15.00 WIB</td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">Staf B</td>
+                    <td class="px-gutter-md py-gutter-md status-cell"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal</span></td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal MPP Lampung Tengah" data-target="MPP Lampung Tengah (Setiap Selasa)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal MPP Lampung Tengah" data-target="MPP Lampung Tengah (Setiap Selasa)">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inline Detail Jadwal -->
+        <section id="detail-panel" hidden class="bg-surface-container-lowest border border-secondary rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-lg mt-0.5" aria-hidden="true">info</span>
+            <div>
+              <span class="font-label text-label-sm text-secondary">DETAIL JADWAL PETUGAS</span>
+              <p id="detail-text" class="font-body text-body-md text-on-surface"></p>
+            </div>
+          </div>
+          <button type="button" id="btn-close-detail" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </section>
+
+        <!-- Inline Form Penugasan / Penggantian Petugas (Khusus Ketua Tim) -->
+        <section id="assign-panel" hidden class="bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-primary">PENUGASAN PETUGAS OLEH KETUA TIM</span>
+              <h2 class="font-headline text-headline-md text-on-surface" id="assign-title">Atur / Ganti Petugas Layanan Publik</h2>
+            </div>
+            <button type="button" id="btn-close-assign" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Slot Jadwal / Lokasi</span>
+              <input id="assign-slot" type="text" value="Senin, 12 Jan 2027 — Tatap Muka" class="rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface" readonly>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Pilih Petugas Pengganti (Master Pegawai)</span>
+              <select id="assign-officer" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                <option value="Staf D">Staf D (Tersedia • Tidak ada Dinas Luar)</option>
+                <option value="Ambar">Ambar (Tersedia)</option>
+                <option value="Mas Tri">Mas Tri (Tersedia)</option>
+                <option value="Staf E">Staf E (Tersedia)</option>
+                <option value="Staf B">Staf B (Bentrok Dinas Luar 12–13 Jan)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Alasan / Catatan Pergantian</span>
+              <input id="assign-note" type="text" value="Penggantian karena Staf A bertugas Dinas Luar Lampung Barat" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+            </label>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button type="button" id="btn-cancel-assign" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-lg text-on-surface">Batal</button>
+            <button type="button" id="btn-save-assign" class="px-gutter-md py-gutter-sm rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-lg">Simpan Jadwal Petugas</button>
+          </div>
+        </section>
+        <p id="assign-feedback" hidden class="font-label text-label-sm text-secondary">Jadwal petugas layanan publik berhasil diperbarui dan otomatis tampil di Portal Staf.</p>
+
+        <!-- Riwayat Jadwal & Log Perubahan Petugas -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant">JEJAK AUDIT PENUGASAN</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Riwayat Jadwal &amp; Perubahan Petugas</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Tersimpan Otomatis</span>
+          </div>
+
+          <div class="overflow-x-auto border border-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Tanggal Perubahan</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Layanan &amp; Slot Jadwal</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Sebelumnya</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Petugas Pengganti</th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">Alasan Penggantian</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-change-log" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">08 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Tatap Muka • Senin, 5 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">Mas Tri</td>
+                  <td class="px-gutter-md py-gutter-sm font-title text-title-md text-secondary">Ambar</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Penugasan rapat koordinasi di Kantor Gubernur</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">06 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">MPP Metro • Rabu, 7 Jan 2027</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">Staf B</td>
+                  <td class="px-gutter-md py-gutter-sm font-title text-title-md text-secondary">Staf D</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Penyesuaian jadwal dinas luar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const sidebarSubtabs = document.querySelectorAll('.sidebar-subtab');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(target) {
+        tabBtns.forEach(function (b) {
+          const active = b.getAttribute('data-tab') === target;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors'
+            : 'tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors';
+        });
+        sidebarSubtabs.forEach(function (s) {
+          const active = s.getAttribute('data-tab') === target;
+          const isMpp = s.getAttribute('data-tab') === 'mpp';
+          const base = isMpp
+            ? 'sidebar-subtab flex items-center justify-between text-left px-gutter-sm py-1.5 rounded font-label text-label-sm transition-colors '
+            : 'sidebar-subtab text-left px-gutter-sm py-1.5 rounded font-label text-label-sm transition-colors ';
+          s.className = base + (active
+            ? 'bg-primary-container/60 text-on-primary-container'
+            : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface');
+        });
+        panels.forEach(function (p) {
+          if (p.id === 'panel-' + target) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      sidebarSubtabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      const mppBtns = document.querySelectorAll('.mpp-filter');
+      const mppRows = document.querySelectorAll('.mpp-row');
+      const mppCards = document.querySelectorAll('.mpp-card');
+      mppBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const loc = btn.getAttribute('data-mpp');
+          mppBtns.forEach(function (b) {
+            const active = b.getAttribute('data-mpp') === loc;
+            b.className = active
+              ? 'mpp-filter px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm'
+              : 'mpp-filter px-gutter-sm py-gutter-xs rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+          });
+          mppRows.forEach(function (row) {
+            if (loc === 'all' || row.getAttribute('data-mpp') === loc) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+          mppCards.forEach(function (card) {
+            if (loc === 'all' || card.getAttribute('data-mpp') === loc) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const addPanel = document.getElementById('add-schedule-panel');
+      const assignPanel = document.getElementById('assign-panel');
+      const detailPanel = document.getElementById('detail-panel');
+      const detailText = document.getElementById('detail-text');
+      const assignSlot = document.getElementById('assign-slot');
+      const assignOfficer = document.getElementById('assign-officer');
+      const assignNote = document.getElementById('assign-note');
+      const assignFeedback = document.getElementById('assign-feedback');
+      const conflictBanner = document.getElementById('conflict-banner');
+      const tmUtama = document.getElementById('tm-senin-utama');
+      const tmStatus = document.getElementById('tm-senin-status');
+      const changeLogBody = document.getElementById('tbody-change-log');
+      let activeRow = null;
+
+      function bindRowActions(scope) {
+        (scope || document).querySelectorAll('.btn-edit-row').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openAssign(btn.getAttribute('data-target'), btn.closest('tr'));
+          });
+        });
+        (scope || document).querySelectorAll('.btn-delete-row').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const row = btn.closest('tr');
+            const label = btn.getAttribute('data-target') || 'Jadwal';
+            if (row) row.remove();
+            assignFeedback.textContent = 'Jadwal "' + label + '" berhasil dihapus.';
+            assignFeedback.removeAttribute('hidden');
+          });
+        });
+      }
+
+      function openAssign(slotName, rowEl) {
+        activeRow = rowEl || null;
+        if (slotName) assignSlot.value = slotName;
+        addPanel.setAttribute('hidden', '');
+        assignPanel.removeAttribute('hidden');
+        assignFeedback.setAttribute('hidden', '');
+      }
+
+      document.getElementById('btn-open-add').addEventListener('click', function () {
+        assignPanel.setAttribute('hidden', '');
+        addPanel.removeAttribute('hidden');
+      });
+      document.getElementById('btn-close-add').addEventListener('click', function () { addPanel.setAttribute('hidden', ''); });
+      document.getElementById('btn-cancel-add').addEventListener('click', function () { addPanel.setAttribute('hidden', ''); });
+      document.getElementById('btn-save-add').addEventListener('click', function () {
+        const type = document.getElementById('add-type').value;
+        const day = document.getElementById('add-day').value || 'Senin, 19 Jan 2027';
+        const hours = document.getElementById('add-hours').value || '08.00–16.00 WIB';
+        const officer = document.getElementById('add-officer').value;
+        const tbody = document.getElementById(type === 'cmb' ? 'tbody-cmb' : 'tbody-tatap-muka');
+        const label = type === 'cmb' ? 'Layanan CMB' : 'Tatap Muka';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low transition-colors';
+        tr.innerHTML =
+          '<td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">' + day + '</td>' +
+          '<td class="px-gutter-md py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">' + hours + '</td>' +
+          '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface officer-cell">' + officer + '</td>' +
+          '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">Staf Cadangan</td>' +
+          '<td class="px-gutter-md py-gutter-md status-cell"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Jadwal Baru</span></td>' +
+          '<td class="px-gutter-md py-gutter-md"><div class="flex items-center gap-gutter-xs">' +
+            '<button type="button" class="btn-edit-row inline-flex items-center justify-center p-1.5 rounded text-primary hover:bg-primary-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors" title="Edit / Ubah Petugas" aria-label="Edit Jadwal ' + day + '" data-target="' + day + ' — ' + label + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
+            '<button type="button" class="btn-delete-row inline-flex items-center justify-center p-1.5 rounded text-error hover:bg-error-container/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors" title="Hapus Jadwal" aria-label="Hapus Jadwal ' + day + '" data-target="' + day + ' — ' + label + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>' +
+          '</div></td>';
+        tbody.appendChild(tr);
+        bindRowActions(tr);
+        activateTab(type);
+        addPanel.setAttribute('hidden', '');
+        assignFeedback.textContent = 'Jadwal baru (' + day + ' — ' + officer + ') berhasil ditambahkan.';
+        assignFeedback.removeAttribute('hidden');
+      });
+
+      document.getElementById('btn-open-assign').addEventListener('click', function () { openAssign(); });
+      document.getElementById('btn-quick-swap').addEventListener('click', function () {
+        activateTab('tatap-muka');
+        openAssign('Senin, 12 Jan 2027 — Tatap Muka', document.getElementById('row-tm-senin'));
+      });
+      bindRowActions(document);
+      document.getElementById('btn-close-detail').addEventListener('click', function () { detailPanel.setAttribute('hidden', ''); });
+      document.getElementById('btn-close-assign').addEventListener('click', function () { assignPanel.setAttribute('hidden', ''); });
+      document.getElementById('btn-cancel-assign').addEventListener('click', function () { assignPanel.setAttribute('hidden', ''); });
+      document.getElementById('btn-save-assign').addEventListener('click', function () {
+        let prevOfficer = 'Petugas Sebelumnya';
+        if (assignSlot.value.indexOf('Senin, 12 Jan 2027') !== -1) {
+          prevOfficer = tmUtama.textContent;
+          tmUtama.textContent = assignOfficer.value;
+          tmStatus.innerHTML = '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal (Diganti)</span>';
+          conflictBanner.setAttribute('hidden', '');
+        } else if (activeRow) {
+          const officerCell = activeRow.querySelector('.officer-cell');
+          const statusCell = activeRow.querySelector('.status-cell');
+          if (officerCell) {
+            prevOfficer = officerCell.textContent;
+            officerCell.textContent = assignOfficer.value;
+          }
+          if (statusCell) statusCell.innerHTML = '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terjadwal (Diperbarui)</span>';
+        }
+        const logRow = document.createElement('tr');
+        logRow.className = 'bg-secondary-container/20 hover:bg-surface-container-low transition-colors';
+        logRow.innerHTML =
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface-variant tabular-nums">12 Jan 2027</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">' + assignSlot.value + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">' + prevOfficer + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-title text-title-md text-secondary">' + assignOfficer.value + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">' + (assignNote.value || 'Pergantian petugas oleh Ketua Tim') + '</td>';
+        changeLogBody.insertBefore(logRow, changeLogBody.firstChild);
+        assignPanel.setAttribute('hidden', '');
+        assignFeedback.textContent = 'Jadwal petugas layanan publik berhasil diperbarui dan dicatat di Riwayat Perubahan.';
+        assignFeedback.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

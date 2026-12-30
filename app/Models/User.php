@@ -99,6 +99,11 @@ class User extends Authenticatable
         return $this->hasRole('staff');
     }
 
+    public function isKetuaTim(): bool
+    {
+        return $this->hasRole('ketua_tim');
+    }
+
     public function getInitialsAttribute(): string
     {
         $parts = preg_split('/\s+/', trim($this->name)) ?: [];

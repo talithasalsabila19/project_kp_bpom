@@ -15,7 +15,12 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            $destination = Auth::user()->hasRole('admin_sistem') ? 'admin.dashboard' : 'dashboard';
+            $user = Auth::user();
+            $destination = match (true) {
+                $user->hasRole('admin_sistem') => 'admin.dashboard',
+                $user->hasRole('ketua_tim') => 'ketua.dashboard',
+                default => 'dashboard',
+            };
 
             return redirect()->route($destination);
         }
@@ -76,18 +81,22 @@ class AuthController extends Controller
                 ]);
         }
 
-        if (! in_array($actualRole, ['staff', 'admin_sistem'], true)) {
+        if (! in_array($actualRole, ['staff', 'admin_sistem', 'ketua_tim'], true)) {
             return back()
                 ->withInput($request->only('identity', 'selected_role'))
                 ->withErrors([
-                    'identity' => 'Pada tahap ini hanya modul Staff dan Admin Sistem yang aktif. Dashboard '.($user->role?->display_name ?? 'role tersebut').' disiapkan untuk pengembangan tahap berikutnya.',
+                    'identity' => 'Pada tahap ini modul Staff, Ketua Tim, dan Admin Sistem yang aktif. Dashboard '.($user->role?->display_name ?? 'role tersebut').' disiapkan untuk pengembangan tahap berikutnya.',
                 ]);
         }
 
         Auth::login($user, $remember);
         $request->session()->regenerate();
 
-        $destination = $user->hasRole('admin_sistem') ? 'admin.dashboard' : 'dashboard';
+        $destination = match ($actualRole) {
+            'admin_sistem' => 'admin.dashboard',
+            'ketua_tim' => 'ketua.dashboard',
+            default => 'dashboard',
+        };
 
         return redirect()->intended(route($destination))
             ->with('success', 'Selamat datang kembali, '.$user->name.'.');

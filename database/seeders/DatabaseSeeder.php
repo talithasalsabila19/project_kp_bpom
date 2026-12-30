@@ -25,9 +25,9 @@ class DatabaseSeeder extends Seeder
             'display_name' => 'Staff',
             'description' => 'Mengelola rencana kerja, dinas luar, kartu kendali SPJ, dan rekap kegiatan.',
         ]);
-        Role::updateOrCreate(['name' => 'ketua_tim'], [
+        $roleKetua = Role::updateOrCreate(['name' => 'ketua_tim'], [
             'display_name' => 'Ketua Tim Infokom',
-            'description' => 'Role disiapkan untuk tahap berikutnya (monitoring eksekutif & persetujuan).',
+            'description' => 'Monitoring eksekutif, persetujuan rencana kerja & dinas luar, layanan publik, kendali SPJ, dan pemantauan anggaran.',
         ]);
         Role::updateOrCreate(['name' => 'admin_keuangan'], [
             'display_name' => 'Admin Keuangan Internal',
@@ -71,6 +71,24 @@ class DatabaseSeeder extends Seeder
                 'preferensi_notifikasi' => ['jadwal_dinas' => true, 'pengingat_spj' => true, 'status_verifikasi' => true],
                 'is_active' => true,
                 'password' => Hash::make(env('SIKOM_ADMIN_PASSWORD', 'admin12345')),
+            ]
+        );
+
+        User::firstOrCreate(
+            ['email' => 'ketua.tim@pom.go.id'],
+            [
+                'role_id' => $roleKetua->id,
+                'sub_kegiatan_id' => null,
+                'kode_pegawai' => 'KT01',
+                'nip' => '198504122010121002',
+                'username' => 'ketua.tim',
+                'name' => 'Ketua Tim 1 (Infokom)',
+                'jabatan' => 'Ketua Tim Infokom',
+                'unit_kerja' => 'BBPOM di Bandar Lampung - Tim Infokom',
+                'telepon' => '0812-7890-1122',
+                'preferensi_notifikasi' => ['jadwal_dinas' => true, 'pengingat_spj' => true, 'status_verifikasi' => true],
+                'is_active' => true,
+                'password' => Hash::make(env('SIKOM_KETUA_PASSWORD', 'ketua12345')),
             ]
         );
 

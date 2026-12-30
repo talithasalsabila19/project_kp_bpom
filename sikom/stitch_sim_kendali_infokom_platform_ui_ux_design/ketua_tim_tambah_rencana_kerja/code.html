@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Rencana Kerja (Ketua Tim) — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <a href="../layanan-publik/KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span>Layanan Publik</span>
+            </a>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary">SINKRONISASI PERAN</span>
+          <p class="font-body text-body-md text-on-surface-variant text-balance">Ketua Tim dapat membuat rencana kerja pribadi maupun menugaskan staf.</p>
+          <a href="../dinas-luar/KetuaTambahDinasLuar.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary font-label text-label-sm hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">flight_takeoff</span>
+            <span>Tambah Dinas Luar</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <a href="RencanaKerja.html" class="hover:underline">Rencana Kerja</a>
+          <span>/</span>
+          <span class="text-on-primary">Tambah Rencana Kerja</span>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+          Otomatis Disetujui Ketua Tim
+        </span>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-primary">INPUT RENCANA KERJA &amp; PENUGASAN TIM</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Tambah Rencana Kerja Baru</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Catat rencana kegiatan mingguan/bulanan/triwulanan untuk Ketua Tim maupun penugasan anggota tim.</p>
+          </div>
+          <a href="RencanaKerja.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Kembali</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+
+        <!-- Left 2/3: Form Tambah Rencana Kerja -->
+        <section class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">Formulir Rencana Kerja Baru</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Lengkapi informasi kegiatan yang akan direncanakan sesuai format FR-01 dan FR-02.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-lg">
+            <!-- A. Informasi Kegiatan -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-label-sm">A</span>
+                <h3 class="font-title text-title-md text-on-surface">Informasi Kegiatan</h3>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="kt-rk-nama" class="font-label text-label-lg text-on-surface">Nama Kegiatan <span class="text-error">*</span></label>
+                <input id="kt-rk-nama" type="text" value="Supervisi &amp; Monitoring KIE Kab. Pringsewu" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="givh2">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="kt-rk-deskripsi" class="font-label text-label-lg text-on-surface">Deskripsi Kegiatan</label>
+                <textarea id="kt-rk-deskripsi" rows="2" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">Monitoring langsung pelaksanaan KIE masyarakat &amp; koordinasi dinas kesehatan kabupaten.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-sub" class="font-label text-label-lg text-on-surface">Sub-Kegiatan (Master Data) <span class="text-error">*</span></label>
+                  <select id="kt-rk-sub" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="5a7c5k">
+                    <option selected>Pelaksanaan KIE Masyarakat</option>
+                    <option>Pengelolaan Media Sosial &amp; Kehumasan</option>
+                    <option>Layanan Pengaduan dan PPID</option>
+                    <option>Rapat Koordinasi Internal</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-mak" class="font-label text-label-lg text-on-surface">Kode MAK (Master Anggaran) <span class="text-error">*</span></label>
+                  <select id="kt-rk-mak" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md" fdprocessedid="g3sfum">
+                    <option value="BDC" selected>BDC — Kegiatan KIE Masyarakat</option>
+                    <option value="BDB 001">BDB 001 — Kegiatan di Desa</option>
+                    <option value="BDB 002">BDB 002 — Kegiatan di Sekolah</option>
+                    <option value="BDB 003">BDB 003 — Kegiatan di Pasar</option>
+                  </select>
+                  <span class="font-label text-label-sm text-on-surface-variant">Dipilih dari master MAK (dikunci setelah ditetapkan admin).</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-lg text-on-surface">Anggota yang Ditugaskan (7 Pegawai termasuk Ketua Tim) <span class="text-error">*</span></span>
+                  <span id="kt-rk-anggota-count" class="font-mono text-label-sm text-secondary">2 pegawai dipilih</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-outline-variant" value="Ketua Tim">
+                    <span>Ketua Tim (Infokom)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/40 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-secondary/60" value="Mas Tri" checked>
+                    <span>Mas Tri (PIC)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-secondary/40 bg-success-container/40 font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-secondary/60" value="Ambar" checked>
+                    <span>Ambar (Staf A)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-outline-variant" value="Staf B">
+                    <span>Staf B (Mbak Tami)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-outline-variant" value="Staf C">
+                    <span>Staf C (Bu Evita)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-body text-body-md text-on-surface cursor-pointer">
+                    <input type="checkbox" class="kt-anggota-cb rounded text-secondary border-outline-variant" value="Staf E">
+                    <span>Staf E (STF005)</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-warning bg-warning-container/40 font-body text-body-md text-on-surface cursor-pointer sm:col-span-2">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="checkbox" class="kt-anggota-cb rounded text-warning border-warning" data-conflict="true" value="Staf D">
+                      <span>Staf D (STF004)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                      Ada Dinas Luar (Surat Tugas)
+                    </span>
+                  </label>
+                </div>
+                <div id="kt-rk-conflict-alert" hidden class="p-gutter-sm rounded bg-warning-container text-on-warning-container border border-warning flex items-start gap-gutter-sm font-body text-body-md">
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warning</span>
+                  <span><strong>Peringatan Jadwal Bentrok:</strong> Staf D sudah memiliki penugasan dinas luar bersurat tugas pada tanggal tersebut. Keputusan mengganti atau tetap menugaskan berada di tangan Ketua Tim.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Periode Pelaksanaan -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-label-sm">B</span>
+                <h2 class="font-title text-title-md text-on-surface">Periode Pelaksanaan</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-periode" class="font-label text-label-lg text-on-surface">Jenis Periode <span class="text-error">*</span></label>
+                  <select id="kt-rk-periode" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="te0le">
+                    <option value="mingguan">Mingguan</option>
+                    <option value="bulanan" selected>Bulanan</option>
+                    <option value="triwulanan">Triwulanan</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-tahun" class="font-label text-label-lg text-on-surface">Tahun <span class="text-error">*</span></label>
+                  <select id="kt-rk-tahun" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md" fdprocessedid="kfsltj">
+                    <option>2026</option>
+                    <option selected>2027</option>
+                  </select>
+                </div>
+                <div id="kt-wrap-bulan" class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-bulan" class="font-label text-label-lg text-on-surface">Bulan <span class="text-error">*</span></label>
+                  <select id="kt-rk-bulan" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="6kgec87">
+                    <option>Januari</option>
+                    <option selected>Februari</option>
+                    <option>Maret</option>
+                    <option>April</option>
+                    <option>Mei</option>
+                    <option>Juni</option>
+                    <option>Juli</option>
+                    <option>Agustus</option>
+                    <option>September</option>
+                    <option>Oktober</option>
+                    <option>November</option>
+                    <option>Desember</option>
+                  </select>
+                </div>
+                <div id="kt-wrap-triwulan" hidden class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-triwulan" class="font-label text-label-lg text-on-surface">Triwulan <span class="text-error">*</span></label>
+                  <select id="kt-rk-triwulan" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                    <option selected>TW I (Jan–Mar)</option>
+                    <option>TW II (Apr–Jun)</option>
+                    <option>TW III (Jul–Sep)</option>
+                    <option>TW IV (Okt–Des)</option>
+                  </select>
+                </div>
+                <div id="kt-wrap-minggu" hidden class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-minggu" class="font-label text-label-lg text-on-surface">Minggu Ke- <span class="text-error">*</span></label>
+                  <select id="kt-rk-minggu" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md">
+                    <option selected>Minggu ke-1</option>
+                    <option>Minggu ke-2</option>
+                    <option>Minggu ke-3</option>
+                    <option>Minggu ke-4</option>
+                    <option>Minggu ke-5</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-mulai" class="font-label text-label-lg text-on-surface">Tanggal Mulai <span class="text-error">*</span></label>
+                  <input id="kt-rk-mulai" type="date" value="2027-02-04" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-selesai" class="font-label text-label-lg text-on-surface">Tanggal Selesai <span class="text-error">*</span></label>
+                  <input id="kt-rk-selesai" type="date" value="2027-02-05" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md">
+                </div>
+              </div>
+            </div>
+
+            <!-- C. Indikator Kinerja dan Arsip -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-label-sm">C</span>
+                <h2 class="font-title text-title-md text-on-surface">Arsip</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-arsip" class="font-label text-label-lg text-on-surface">Kode Klasifikasi Arsip BPOM</label>
+                  <select id="kt-rk-arsip" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="juzdct">
+                    <option value>Pilih dari data klasifikasi arsip (Opsional)</option>
+                    <option>HM.01.01 — Hubungan Masyarakat &amp; KIE</option>
+                    <option selected>HM.01.03 — Publikasi &amp; Media Sosial</option>
+                    <option>HM.02.03 — Layanan Informasi &amp; Pengaduan</option>
+                    <option>OT.02.01 — Koordinasi &amp; Tata Laksana</option>
+                  </select>
+                  <span class="font-label text-label-sm text-on-surface-variant">Opsional • Diambil dari master klasifikasi arsip BPOM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- D. Anggaran dan Jenis Kegiatan -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-label-sm">D</span>
+                <h2 class="font-title text-title-md text-on-surface">Anggaran dan Jenis Kegiatan</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-anggaran" class="font-label text-label-lg text-on-surface">Estimasi Anggaran (Rp)</label>
+                  <input id="kt-rk-anggaran" type="text" value="Rp3.500.000" placeholder="Contoh: Rp3.500.000" class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md tabular-nums" fdprocessedid="ni6asr">
+                  <span class="font-label text-label-sm text-on-surface-variant">Diisi jika kegiatan membutuhkan anggaran</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-on-surface">Apakah kegiatan ini termasuk dinas luar? <span class="text-error">*</span></span>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-primary bg-primary-container/30 cursor-pointer">
+                      <input type="radio" name="kt-dinas-luar" value="ya" checked class="text-primary">
+                      <span class="font-label text-label-lg text-on-surface">Ya </span>
+                    </label>
+                    <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface cursor-pointer">
+                      <input type="radio" name="kt-dinas-luar" value="tidak" class="text-primary">
+                      <span class="font-label text-label-lg text-on-surface">Tidak </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- E. Progres dan Bukti Dukung -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="px-gutter-xs py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-label-sm">E</span>
+                <h2 class="font-title text-title-md text-on-surface">Progres dan Bukti Dukung</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-progres" class="font-label text-label-lg text-on-surface">Status Progres <span class="text-error">*</span></label>
+                  <select id="kt-rk-progres" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md" fdprocessedid="s6xg39">
+                    <option selected>Belum Mulai</option>
+                    <option>Berjalan</option>
+                    <option>Selesai</option>
+                    <option>Tertunda</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="kt-rk-drive" class="font-label text-label-lg text-on-surface">Tautan Bukti Dukung (Google Drive)</label>
+                  <input id="kt-rk-drive" type="url" placeholder="https://drive.google.com/drive/folders/..." class="rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-md">
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-secondary-container/40 border border-secondary/30 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">verified</span>
+              <p class="font-body text-body-md text-on-surface">Rencana kerja yang ditambahkan oleh Ketua Tim langsung berstatus <strong>Disetujui</strong> dan siap ditautkan ke pengajuan Dinas Luar maupun Google Drive.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <a href="RencanaKerja.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">Batal</a>
+              <a href="KetuaTambahRencanaKerjaBerhasil.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span>Simpan Rencana Kerja</span>
+              </a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right 1/3: Daftar Rencana Kerja Saya -->
+        <aside class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Rencana Kerja Saya</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">3 terbaru • Ketua Tim</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface-variant">HM.01.01</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berjalan</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Supervisi &amp; Monitoring KIE Kab. Pringsewu</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Bulanan • 4–5 Feb 2027</p>
+            </article>
+
+            <article class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface-variant">HM.01.01</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Selesai</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">KIE Masyarakat Kota Metro</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Bulanan • 5–6 Jan 2027</p>
+            </article>
+
+            <article class="p-gutter-md rounded border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface-variant">OT.02.01</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Disetujui</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">Rapat Koordinasi Evaluasi Triwulan I</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Mingguan • Mgg 3 Jan 2027</p>
+            </article>
+          </div>
+
+          <a href="RencanaKerja.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-low text-primary hover:bg-primary-container/40 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Lihat Semua Rencana Kerja</span>
+          </a>
+        </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const periodeSelect = document.getElementById('kt-rk-periode');
+      const wrapBulan = document.getElementById('kt-wrap-bulan');
+      const wrapTriwulan = document.getElementById('kt-wrap-triwulan');
+      const wrapMinggu = document.getElementById('kt-wrap-minggu');
+
+      if (periodeSelect && wrapBulan && wrapTriwulan && wrapMinggu) {
+        function syncPeriode() {
+          const val = periodeSelect.value;
+          wrapBulan.toggleAttribute('hidden', val !== 'bulanan');
+          wrapTriwulan.toggleAttribute('hidden', val !== 'triwulanan');
+          wrapMinggu.toggleAttribute('hidden', val !== 'mingguan');
+        }
+        periodeSelect.addEventListener('change', syncPeriode);
+        syncPeriode();
+      }
+
+      const anggotaCbs = document.querySelectorAll('.kt-anggota-cb');
+      const countEl = document.getElementById('kt-rk-anggota-count');
+      const conflictEl = document.getElementById('kt-rk-conflict-alert');
+      function syncAnggota() {
+        let checkedCount = 0;
+        let hasConflict = false;
+        anggotaCbs.forEach(function (cb) {
+          if (cb.checked) {
+            checkedCount++;
+            if (cb.dataset.conflict === 'true') hasConflict = true;
+          }
+        });
+        if (countEl) countEl.textContent = checkedCount + ' pegawai dipilih';
+        if (conflictEl) conflictEl.toggleAttribute('hidden', !hasConflict);
+      }
+      anggotaCbs.forEach(function (cb) {
+        cb.addEventListener('change', syncAnggota);
+      });
+      syncAnggota();
+    })();
+  </script>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

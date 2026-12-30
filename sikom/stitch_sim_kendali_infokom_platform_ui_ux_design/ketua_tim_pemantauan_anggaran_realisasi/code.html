@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketua Tim — Pemantauan Anggaran &amp; Realisasi — SIM-KENDALI INFOKOM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'biru-bpom': '#004282',
+        'hijau-bpom': '#08A956',
+        'primary': '#004282',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D5E3FF',
+        'on-primary-container': '#001B3C',
+        'primary-hover': '#003062',
+        'secondary': '#006D35',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C4FFCC',
+        'on-secondary-container': '#00210C',
+        'surface': '#FDFBFF',
+        'on-surface': '#1A1C20',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F0F6',
+        'surface-container': '#E2E2E8',
+        'surface-container-high': '#DFE2EE',
+        'surface-container-highest': '#C6C6CC',
+        'on-surface-variant': '#424750',
+        'outline': '#737781',
+        'outline-variant': '#C3C6D2',
+        'success': '#006D35',
+        'on-success': '#FFFFFF',
+        'success-container': '#C4FFCC',
+        'on-success-container': '#00210C',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC3',
+        'on-warning-container': '#2F1500',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Ketua Tim (Biru + Hijau BPOM) -->
+    <aside class="w-64 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center shrink-0 ring-2 ring-hijau-bpom/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight">SIM-KENDALI</span>
+            <span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+              Ketua Tim Infokom
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant">MENU KETUA TIM</span>
+          <nav aria-label="Menu Utama Ketua Tim" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/DashboardSimKendali.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="../rencana-kerja/RencanaKerja.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+              <span>Rencana Kerja</span>
+            </a>
+            <a href="../dinas-luar/DinasLuarDanBentrok.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight_takeoff</span>
+              <span>Dinas Luar</span>
+            </a>
+            <a href="../layanan-publik/KetuaLayananPublik.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span>Layanan Publik</span>
+            </a>
+            <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Kartu Kendali SPJ</span>
+              </span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-label-sm">4</span>
+            </a>
+            <a href="../manajemen-pagu/KetuaPemantauanAnggaran.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-gradient-to-r from-primary to-secondary text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              <span>Pemantauan Anggaran</span>
+            </a>
+            <a href="../laporan-rekap/LaporanDanRekap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Rekap Kegiatan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-secondary-container/40 border border-secondary/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-secondary">SINKRONISASI PERAN</span>
+          <p class="font-body text-body-md text-on-surface-variant text-balance">Angka realisasi &amp; SPJ diperbarui langsung oleh Admin Keuangan.</p>
+          <a href="../kartu-kendali-spj/KartuKendaliSpj.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-primary font-label text-label-sm hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">fact_check</span>
+            <span>Pantau Berkas SPJ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-label text-label-lg">KT</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Ketua Tim Infokom</span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate">Tahun Anggaran 2027</span>
+          </div>
+        </div>
+        <a href="../auth/LoginSimKendali.html" title="Keluar / Ganti Peran" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-gradient-to-r from-primary via-primary to-secondary text-on-primary border-b-2 border-hijau-bpom px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs font-label text-label-lg text-primary-container">
+          <span>Ruang Kerja Ketua Tim</span>
+          <span>/</span>
+          <span class="text-on-primary">Pemantauan Anggaran &amp; Status Realisasi</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest/15 text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">account_balance</span>
+            Kendali Internal • TA 2027
+          </span>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Header & Aksi Ekspor -->
+        <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-secondary">PEMANTAUAN STATUS REALISASI ANGGARAN</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Pemantauan Anggaran &amp; Realisasi Kegiatan</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Ringkasan serapan pagu, dana terikat, dan status realisasi 4 sub-kegiatan Tim Infokom • TA 2027</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="btn-ekspor-excel" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-primary hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
+              <span>Unduh Excel</span>
+            </button>
+            <button id="btn-ekspor-pdf" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-primary bg-surface-container-lowest text-primary hover:bg-primary-container font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span>Unduh PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 1. Ringkasan Anggaran (4 KPI Selaras TA 2027) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface-variant">TOTAL PAGU AWAL</span>
+              <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg font-bold text-on-surface tabular-nums whitespace-nowrap">Rp60.000.000</p>
+              <span class="font-body text-body-md text-on-surface-variant">Alokasi resmi 4 sub-kegiatan</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-primary">REALISASI SPJ (14,0%)</span>
+              <span class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg font-bold text-primary tabular-nums whitespace-nowrap">Rp8.400.000</p>
+              <span class="font-body text-body-md text-on-surface-variant">Terverifikasi Admin Keuangan</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-warning">DANA TERIKAT (26,8%)</span>
+              <span class="w-8 h-8 rounded bg-warning-container text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_clock</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg font-bold text-warning tabular-nums whitespace-nowrap">Rp16.100.000</p>
+              <span class="font-body text-body-md text-on-surface-variant">Komitmen menunggu SPJ</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-secondary/40 rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-secondary">SISA PAGU (59,2%)</span>
+              <span class="w-8 h-8 rounded bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">savings</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg font-bold text-secondary tabular-nums whitespace-nowrap">Rp35.500.000</p>
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden mt-1">
+                <div class="h-full bg-hijau-bpom rounded-full" style="width: 59.2%"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Navigasi Tab Terstruktur (Mengurangi Tumpukan Kartu) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col">
+          <div class="border-b border-outline-variant px-gutter-md pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md" role="tablist">
+              <button type="button" data-tab="kegiatan" class="tab-btn pb-gutter-sm border-b-2 border-primary text-primary font-title text-title-md flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                <span>Daftar &amp; Riwayat Kegiatan</span>
+                <span id="badge-total-kegiatan" class="px-gutter-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">9</span>
+              </button>
+              
+              
+            </div>
+            
+          </div>
+
+          <!-- TAB 1: Daftar & Riwayat Kegiatan (Dengan Pencarian, Filter, & Pagination untuk Banyak Kegiatan) -->
+          <div id="panel-kegiatan" class="tab-panel p-gutter-md flex flex-col gap-gutter-md">
+            <!-- Toolbar Pencarian & Filter -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm flex-1 min-w-[260px]">
+                <div class="relative flex-1 max-w-xs">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                  <input id="search-kegiatan" type="text" placeholder="Cari nama kegiatan..." class="w-full pl-9 pr-3 py-gutter-xs rounded border border-outline-variant bg-surface-container-low/50 font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <select id="filter-subkegiatan" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low/50 font-label text-label-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="semua">Semua Sub-Kegiatan</option>
+                  <option value="Pelaksanaan KIE Masyarakat">Pelaksanaan KIE Masyarakat</option>
+                  <option value="Pengelolaan Medsos &amp; Kehumasan">Pengelolaan Medsos &amp; Kehumasan</option>
+                  <option value="Layanan Pengaduan &amp; PPID">Layanan Pengaduan &amp; PPID</option>
+                  <option value="Rapat Koordinasi Internal">Rapat Koordinasi Internal</option>
+                </select>
+                <select id="filter-status" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low/50 font-label text-label-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="semua">Semua Status</option>
+                  <option value="Menunggu SPJ">Menunggu SPJ</option>
+                  <option value="SPJ diverifikasi">SPJ diverifikasi</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <label for="rows-per-page" class="font-label text-label-sm text-on-surface-variant">Tampilkan:</label>
+                <select id="rows-per-page" class="px-gutter-xs py-1 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface">
+                  <option value="5" selected>5 baris</option>
+                  <option value="10">10 baris</option>
+                  <option value="20">Semua</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tabel Tunggal Terpadu (Status + Riwayat Realisasi) -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-variant font-label text-label-sm">
+                    <th class="py-gutter-sm pr-gutter-sm">KEGIATAN</th>
+                    <th class="py-gutter-sm px-gutter-sm">SUB-KEGIATAN</th>
+                    <th class="py-gutter-sm px-gutter-sm">TGL KEGIATAN</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">ESTIMASI / TERIKAT</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">REALISASI AKHIR</th>
+                    <th class="py-gutter-sm pl-gutter-sm text-right">STATUS VERIFIKASI</th>
+                  </tr>
+                </thead>
+                <tbody id="kegiatan-tbody" class="divide-y divide-outline-variant/60 font-body text-body-md"><tr><td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">KIE Kota Metro</td><td class="py-gutter-sm px-gutter-sm">Pelaksanaan KIE Masyarakat</td><td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">18 Jan 2027</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp3.500.000</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-on-surface-variant">—</td><td class="py-gutter-sm pl-gutter-sm text-right"><span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu SPJ</span></td></tr><tr><td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">KIE Lampung Selatan</td><td class="py-gutter-sm px-gutter-sm">Pelaksanaan KIE Masyarakat</td><td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">19 Jan 2027</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp2.000.000</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-on-surface-variant">—</td><td class="py-gutter-sm pl-gutter-sm text-right"><span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu SPJ</span></td></tr><tr><td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">KIE Kabupaten Pringsewu</td><td class="py-gutter-sm px-gutter-sm">Pelaksanaan KIE Masyarakat</td><td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">10 Jan 2027</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp3.500.000</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp3.500.000</td><td class="py-gutter-sm pl-gutter-sm text-right"><span class="px-gutter-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Selesai</span></td></tr><tr><td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">KIE Lampung Barat</td><td class="py-gutter-sm px-gutter-sm">Pelaksanaan KIE Masyarakat</td><td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">12 Jan 2027</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp2.000.000</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp2.000.000</td><td class="py-gutter-sm pl-gutter-sm text-right"><span class="px-gutter-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Selesai</span></td></tr><tr><td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">KIE Kabupaten Tanggamus</td><td class="py-gutter-sm px-gutter-sm">Pelaksanaan KIE Masyarakat</td><td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">26 Jan 2027</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp3.500.000</td><td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-on-surface-variant">—</td><td class="py-gutter-sm pl-gutter-sm text-right"><span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu SPJ</span></td></tr></tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="pagination-info" class="font-label text-label-sm text-on-surface-variant">Menampilkan 1–5 dari 9 kegiatan</span>
+              <div id="pagination-controls" class="flex items-center gap-gutter-xs"><button type="button" data-page="1" disabled class="page-btn px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface disabled:opacity-40">Sebelumnya</button><button type="button" data-page="1" class="page-btn px-gutter-sm py-1 rounded border font-label text-label-sm bg-primary text-on-primary border-primary">1</button><button type="button" data-page="2" class="page-btn px-gutter-sm py-1 rounded border font-label text-label-sm bg-surface-container-lowest text-on-surface border-outline-variant hover:bg-surface-container-low">2</button><button type="button" data-page="2" class="page-btn px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface disabled:opacity-40">Berikutnya</button></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Rincian Anggaran per Sub-Kegiatan -->
+          <div id="panel-subkegiatan" class="tab-panel p-gutter-md flex flex-col gap-gutter-md hidden">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Distribusi Pagu per Sub-Kegiatan</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Perbandingan pagu awal, dana terikat, realisasi terverifikasi, dan sisa anggaran masing-masing sub-kegiatan TA 2027.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-variant font-label text-label-sm">
+                    <th class="py-gutter-sm pr-gutter-sm">SUB-KEGIATAN</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">PAGU AWAL</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">TERIKAT</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">REALISASI</th>
+                    <th class="py-gutter-sm px-gutter-sm text-right">SISA PAGU</th>
+                    <th class="py-gutter-sm pl-gutter-sm w-44">SERAPAN</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/60 font-body text-body-md">
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-sm">
+                      <a href="KetuaDetailSerapanKie.html" class="font-title text-title-md text-primary hover:underline">Pelaksanaan KIE Masyarakat</a>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp30.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-warning">Rp9.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-primary">Rp5.500.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp15.500.000</td>
+                    <td class="py-gutter-sm pl-gutter-sm">
+                      <div class="flex items-center gap-gutter-xs">
+                        <div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-primary rounded-full" style="width: 48.3%"></div>
+                        </div>
+                        <span class="font-mono text-label-sm text-on-surface-variant w-12 text-right tabular-nums">48,3%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">Pengelolaan Medsos &amp; Kehumasan</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp15.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-warning">Rp3.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-primary">Rp0</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp12.000.000</td>
+                    <td class="py-gutter-sm pl-gutter-sm">
+                      <div class="flex items-center gap-gutter-xs">
+                        <div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-hijau-bpom rounded-full" style="width: 20%"></div>
+                        </div>
+                        <span class="font-mono text-label-sm text-on-surface-variant w-12 text-right tabular-nums">20,0%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">Layanan Pengaduan &amp; PPID</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp10.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-warning">Rp2.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-primary">Rp0</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp8.000.000</td>
+                    <td class="py-gutter-sm pl-gutter-sm">
+                      <div class="flex items-center gap-gutter-xs">
+                        <div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-hijau-bpom rounded-full" style="width: 20%"></div>
+                        </div>
+                        <span class="font-mono text-label-sm text-on-surface-variant w-12 text-right tabular-nums">20,0%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">Rapat Koordinasi Internal</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">Rp5.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-warning">Rp2.100.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-primary">Rp2.900.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-error">Rp0</td>
+                    <td class="py-gutter-sm pl-gutter-sm">
+                      <div class="flex items-center gap-gutter-xs">
+                        <div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-error rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span class="font-mono text-label-sm text-error w-12 text-right tabular-nums">100%</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot class="border-t-2 border-outline-variant bg-surface-container-low font-title text-title-md">
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-sm text-on-surface">Total Keseluruhan (TA 2027)</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-on-surface">Rp60.000.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-warning">Rp16.100.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-primary">Rp8.400.000</td>
+                    <td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums text-secondary">Rp35.500.000</td>
+                    <td class="py-gutter-sm pl-gutter-sm text-right font-mono text-label-sm text-on-surface-variant tabular-nums">40,8% terpakai</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: Jenis Rekap & Pembagian Hak Akses -->
+          <div id="panel-ekspor" class="tab-panel p-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg hidden">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Jenis Laporan &amp; Ekspor</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Pilih format laporan kendali anggaran untuk diekspor ke Excel atau PDF.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+                <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                  <span class="font-label text-label-sm text-primary">REKAP 1</span>
+                  <p class="font-title text-title-md text-on-surface">Penggunaan Anggaran</p>
+                </div>
+                <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                  <span class="font-label text-label-sm text-warning">REKAP 2</span>
+                  <p class="font-title text-title-md text-on-surface">Dana Terikat &amp; Realisasi</p>
+                </div>
+                <div class="p-gutter-sm rounded border border-outline-variant bg-surface-container-low">
+                  <span class="font-label text-label-sm text-secondary">REKAP 3</span>
+                  <p class="font-title text-title-md text-on-surface">Laporan per Triwulan</p>
+                </div>
+              </div>
+              <a href="../laporan-rekap/LaporanDanRekap.html" class="font-label text-label-lg text-primary hover:underline pt-gutter-xs">Buka Pusat Laporan Lengkap →</a>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Pembagian Hak Akses Pengelolaan</h2>
+              <div class="divide-y divide-outline-variant/60 font-body text-body-md border border-outline-variant rounded-md px-gutter-md">
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-primary">Ketua Tim</span>
+                  <span class="text-on-surface-variant text-right">Melihat seluruh anggaran, memantau, &amp; mengevaluasi</span>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-secondary">Admin Keuangan</span>
+                  <span class="text-on-surface-variant text-right">Input pagu, verifikasi SPJ, &amp; perbarui realisasi</span>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface">Staf / PIC</span>
+                  <span class="text-on-surface-variant text-right">Melihat anggaran kegiatan tanggung jawabnya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const feedback = document.getElementById('ekspor-feedback');
+      const btnExcel = document.getElementById('btn-ekspor-excel');
+      const btnPdf = document.getElementById('btn-ekspor-pdf');
+      if (btnExcel && feedback) {
+        btnExcel.addEventListener('click', function () {
+          feedback.textContent = 'Rekap Anggaran (.xlsx) siap diunduh';
+        });
+      }
+      if (btnPdf && feedback) {
+        btnPdf.addEventListener('click', function () {
+          feedback.textContent = 'Laporan Realisasi Triwulan (.pdf) siap diunduh';
+        });
+      }
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            b.className = 'tab-btn pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-title text-title-md flex items-center gap-gutter-xs';
+          });
+          btn.className = 'tab-btn pb-gutter-sm border-b-2 border-primary text-primary font-title text-title-md flex items-center gap-gutter-xs';
+          tabPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.id !== 'panel-' + target);
+          });
+        });
+      });
+
+      // Dataset kegiatan TA 2027 selaras dengan kartu pagu & sub-kegiatan
+      const kegiatanData = [
+        { nama: 'KIE Kota Metro', sub: 'Pelaksanaan KIE Masyarakat', tgl: '18 Jan 2027', estimasi: 'Rp3.500.000', realisasi: '—', status: 'Menunggu SPJ' },
+        { nama: 'KIE Lampung Selatan', sub: 'Pelaksanaan KIE Masyarakat', tgl: '19 Jan 2027', estimasi: 'Rp2.000.000', realisasi: '—', status: 'Menunggu SPJ' },
+        { nama: 'KIE Kabupaten Pringsewu', sub: 'Pelaksanaan KIE Masyarakat', tgl: '10 Jan 2027', estimasi: 'Rp3.500.000', realisasi: 'Rp3.500.000', status: 'Selesai' },
+        { nama: 'KIE Lampung Barat', sub: 'Pelaksanaan KIE Masyarakat', tgl: '12 Jan 2027', estimasi: 'Rp2.000.000', realisasi: 'Rp2.000.000', status: 'Selesai' },
+        { nama: 'KIE Kabupaten Tanggamus', sub: 'Pelaksanaan KIE Masyarakat', tgl: '26 Jan 2027', estimasi: 'Rp3.500.000', realisasi: '—', status: 'Menunggu SPJ' },
+        { nama: 'Pengelolaan Medsos & Konten Edukasi', sub: 'Pengelolaan Medsos & Kehumasan', tgl: '14 Jan 2027', estimasi: 'Rp3.000.000', realisasi: '—', status: 'SPJ diverifikasi' },
+        { nama: 'Layanan Informasi Publik & PPID', sub: 'Layanan Pengaduan & PPID', tgl: '16 Jan 2027', estimasi: 'Rp2.000.000', realisasi: '—', status: 'Menunggu SPJ' },
+        { nama: 'Rakor Evaluasi Program Infokom', sub: 'Rapat Koordinasi Internal', tgl: '05 Jan 2027', estimasi: 'Rp2.900.000', realisasi: 'Rp2.900.000', status: 'Selesai' },
+        { nama: 'Rakor Persiapan KIE Triwulan I', sub: 'Rapat Koordinasi Internal', tgl: '22 Jan 2027', estimasi: 'Rp2.100.000', realisasi: '—', status: 'Menunggu SPJ' }
+      ];
+
+      let currentPage = 1;
+      const searchInput = document.getElementById('search-kegiatan');
+      const filterSub = document.getElementById('filter-subkegiatan');
+      const filterStatus = document.getElementById('filter-status');
+      const rowsSelect = document.getElementById('rows-per-page');
+      const tbody = document.getElementById('kegiatan-tbody');
+      const infoEl = document.getElementById('pagination-info');
+      const controlsEl = document.getElementById('pagination-controls');
+      const badgeTotal = document.getElementById('badge-total-kegiatan');
+
+      function getStatusBadge(status) {
+        if (status === 'Menunggu SPJ') {
+          return '<span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu SPJ</span>';
+        }
+        if (status === 'SPJ diverifikasi') {
+          return '<span class="px-gutter-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SPJ diverifikasi</span>';
+        }
+        return '<span class="px-gutter-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Selesai</span>';
+      }
+
+      function renderTable() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const subVal = filterSub.value;
+        const statusVal = filterStatus.value;
+        const perPage = parseInt(rowsSelect.value, 10) || 5;
+
+        const filtered = kegiatanData.filter(function (item) {
+          const matchQ = !q || item.nama.toLowerCase().indexOf(q) !== -1;
+          const matchSub = subVal === 'semua' || item.sub === subVal;
+          const matchStatus = statusVal === 'semua' || item.status === statusVal;
+          return matchQ && matchSub && matchStatus;
+        });
+
+        badgeTotal.textContent = String(filtered.length);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * perPage;
+        const pageItems = filtered.slice(startIdx, startIdx + perPage);
+
+        if (pageItems.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-gutter-lg text-center text-on-surface-variant">Tidak ada kegiatan yang sesuai filter.</td></tr>';
+          infoEl.textContent = 'Menampilkan 0 kegiatan';
+        } else {
+          tbody.innerHTML = pageItems.map(function (item) {
+            const realisasiClass = item.realisasi === '—' ? 'text-on-surface-variant' : (item.status === 'Selesai' ? 'text-secondary' : 'text-primary');
+            return '<tr>' +
+              '<td class="py-gutter-sm pr-gutter-sm font-title text-title-md text-on-surface">' + item.nama + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm">' + item.sub + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm font-mono tabular-nums">' + item.tgl + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums">' + item.estimasi + '</td>' +
+              '<td class="py-gutter-sm px-gutter-sm text-right font-mono tabular-nums ' + realisasiClass + '">' + item.realisasi + '</td>' +
+              '<td class="py-gutter-sm pl-gutter-sm text-right">' + getStatusBadge(item.status) + '</td>' +
+            '</tr>';
+          }).join('');
+          infoEl.textContent = 'Menampilkan ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' dari ' + filtered.length + ' kegiatan';
+        }
+
+        // Render Pagination buttons
+        let btnsHtml = '';
+        btnsHtml += '<button type="button" data-page="' + Math.max(1, currentPage - 1) + '" ' + (currentPage === 1 ? 'disabled ' : '') + 'class="page-btn px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface disabled:opacity-40">Sebelumnya</button>';
+        for (let p = 1; p <= totalPages; p++) {
+          const activeCls = p === currentPage ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-lowest text-on-surface border-outline-variant hover:bg-surface-container-low';
+          btnsHtml += '<button type="button" data-page="' + p + '" class="page-btn px-gutter-sm py-1 rounded border font-label text-label-sm ' + activeCls + '">' + p + '</button>';
+        }
+        btnsHtml += '<button type="button" data-page="' + Math.min(totalPages, currentPage + 1) + '" ' + (currentPage === totalPages ? 'disabled ' : '') + 'class="page-btn px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface disabled:opacity-40">Berikutnya</button>';
+        controlsEl.innerHTML = btnsHtml;
+
+        controlsEl.querySelectorAll('.page-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const targetPage = parseInt(b.getAttribute('data-page'), 10);
+            if (!isNaN(targetPage) && targetPage !== currentPage) {
+              currentPage = targetPage;
+              renderTable();
+            }
+          });
+        });
+      }
+
+      [searchInput, filterSub, filterStatus, rowsSelect].forEach(function (el) {
+        el.addEventListener('input', function () {
+          currentPage = 1;
+          renderTable();
+        });
+        el.addEventListener('change', function () {
+          currentPage = 1;
+          renderTable();
+        });
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

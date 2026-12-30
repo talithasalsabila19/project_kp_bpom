@@ -11,6 +11,14 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DinasLuarController;
 use App\Http\Controllers\KartuKendaliSpjController;
+use App\Http\Controllers\Ketua\AnggaranController as KetuaAnggaranController;
+use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
+use App\Http\Controllers\Ketua\DinasLuarController as KetuaDinasLuarController;
+use App\Http\Controllers\Ketua\LayananPublikController as KetuaLayananPublikController;
+use App\Http\Controllers\Ketua\ProfilController as KetuaProfilController;
+use App\Http\Controllers\Ketua\RekapController as KetuaRekapController;
+use App\Http\Controllers\Ketua\RencanaKerjaController as KetuaRencanaKerjaController;
+use App\Http\Controllers\Ketua\SpjController as KetuaSpjController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RekapController;
@@ -18,7 +26,11 @@ use App\Http\Controllers\RencanaKerjaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check()
-    ? redirect()->route(auth()->user()->hasRole('admin_sistem') ? 'admin.dashboard' : 'dashboard')
+    ? redirect()->route(match (true) {
+        auth()->user()->hasRole('admin_sistem') => 'admin.dashboard',
+        auth()->user()->hasRole('ketua_tim') => 'ketua.dashboard',
+        default => 'dashboard',
+    })
     : redirect()->route('login'));
 
 Route::middleware('guest')->group(function () {
@@ -99,6 +111,83 @@ Route::middleware(['auth', 'role:admin_sistem'])
         Route::redirect('/trips', '/admin/dashboard', 301);
         Route::redirect('/spj', '/admin/dashboard', 301);
         Route::redirect('/reports', '/admin/dashboard', 301);
+    });
+
+Route::middleware(['auth', 'role:ketua_tim'])
+    ->prefix('ketua')
+    ->name('ketua.')
+    ->group(function () {
+        Route::get('/dashboard', [KetuaDashboardController::class, 'index'])->name('dashboard');
+
+        // Rencana Kerja & Indikator PK
+        Route::prefix('rencana-kerja')->name('rencana-kerja.')->group(function () {
+            Route::get('/', [KetuaRencanaKerjaController::class, 'index'])->name('index');
+            Route::get('/tambah', [KetuaRencanaKerjaController::class, 'create'])->name('create');
+            Route::post('/', [KetuaRencanaKerjaController::class, 'store'])->name('store');
+            Route::get('/{rencanaKerja}/berhasil', [KetuaRencanaKerjaController::class, 'success'])->whereNumber('rencanaKerja')->name('success');
+            Route::get('/{rencanaKerja}', [KetuaRencanaKerjaController::class, 'show'])->whereNumber('rencanaKerja')->name('show');
+            Route::post('/{rencanaKerja}/approve', [KetuaRencanaKerjaController::class, 'approve'])->whereNumber('rencanaKerja')->name('approve');
+            Route::post('/{rencanaKerja}/reject', [KetuaRencanaKerjaController::class, 'reject'])->whereNumber('rencanaKerja')->name('reject');
+        });
+
+        // Dinas Luar
+        Route::prefix('dinas-luar')->name('dinas-luar.')->group(function () {
+            Route::get('/', [KetuaDinasLuarController::class, 'index'])->name('index');
+            Route::get('/menunggu-validasi', [KetuaDinasLuarController::class, 'pending'])->name('pending');
+            Route::get('/tambah', [KetuaDinasLuarController::class, 'create'])->name('create');
+            Route::post('/cek-bentrok', [KetuaDinasLuarController::class, 'checkConflict'])->name('check-conflict');
+            Route::post('/', [KetuaDinasLuarController::class, 'store'])->name('store');
+            Route::get('/{dinasLuar}/berhasil', [KetuaDinasLuarController::class, 'success'])->whereNumber('dinasLuar')->name('success');
+            Route::get('/{dinasLuar}', [KetuaDinasLuarController::class, 'show'])->whereNumber('dinasLuar')->name('show');
+            Route::post('/{dinasLuar}/approve', [KetuaDinasLuarController::class, 'approve'])->whereNumber('dinasLuar')->name('approve');
+            Route::post('/{dinasLuar}/reject', [KetuaDinasLuarController::class, 'reject'])->whereNumber('dinasLuar')->name('reject');
+        });
+
+        // Layanan Publik (terintegrasi penuh dengan Admin Sistem)
+        Route::prefix('layanan')->name('layanan.')->group(function () {
+            Route::get('/tambah', [KetuaLayananPublikController::class, 'create'])->name('create');
+            Route::post('/cek-bentrok', [KetuaLayananPublikController::class, 'checkConflict'])->name('check-conflict');
+            Route::post('/', [KetuaLayananPublikController::class, 'store'])->name('store');
+            Route::prefix('{jenis}')
+                ->whereIn('jenis', ['tatap-muka', 'cmb', 'mpp'])
+                ->group(function () {
+                    Route::get('/', [KetuaLayananPublikController::class, 'index'])->name('index');
+                    Route::put('/{jadwal}/ganti-petugas', [KetuaLayananPublikController::class, 'replaceOfficers'])->whereNumber('jadwal')->name('replace');
+                    Route::delete('/{jadwal}', [KetuaLayananPublikController::class, 'destroy'])->whereNumber('jadwal')->name('destroy');
+                });
+        });
+
+        // Kartu Kendali SPJ
+        Route::prefix('spj')->name('spj.')->group(function () {
+            Route::get('/', [KetuaSpjController::class, 'index'])->name('index');
+            Route::get('/belum-lengkap', [KetuaSpjController::class, 'overdue'])->name('overdue');
+            Route::get('/{spj}', [KetuaSpjController::class, 'show'])->whereNumber('spj')->name('show');
+            Route::put('/{spj}/drive', [KetuaSpjController::class, 'updateDrive'])->whereNumber('spj')->name('drive');
+            Route::post('/{spj}/remind', [KetuaSpjController::class, 'remind'])->whereNumber('spj')->name('remind');
+            Route::post('/{spj}/revisi', [KetuaSpjController::class, 'revisi'])->whereNumber('spj')->name('revisi');
+            Route::post('/{spj}/forward', [KetuaSpjController::class, 'forward'])->whereNumber('spj')->name('forward');
+        });
+
+        // Pemantauan Anggaran & Realisasi
+        Route::prefix('anggaran')->name('anggaran.')->group(function () {
+            Route::get('/', [KetuaAnggaranController::class, 'index'])->name('index');
+            Route::get('/sub-kegiatan/{subKegiatan}', [KetuaAnggaranController::class, 'subKegiatan'])->whereNumber('subKegiatan')->name('sub-kegiatan');
+        });
+
+        // Rekap Kegiatan & Unduh
+        Route::prefix('rekap')->name('rekap.')->group(function () {
+            Route::get('/', [KetuaRekapController::class, 'index'])->name('index');
+            Route::get('/export-excel', [KetuaRekapController::class, 'exportExcel'])->name('export.excel');
+            Route::get('/export-pdf', [KetuaRekapController::class, 'exportPdf'])->name('export.pdf');
+        });
+
+        // Profil & Pengaturan Akun
+        Route::prefix('profil')->name('profil.')->group(function () {
+            Route::get('/', [KetuaProfilController::class, 'show'])->name('index');
+            Route::put('/', [KetuaProfilController::class, 'update'])->name('update');
+            Route::put('/password', [KetuaProfilController::class, 'updatePassword'])->name('password');
+            Route::put('/preferensi', [KetuaProfilController::class, 'updatePreferences'])->name('preferences');
+        });
     });
 
 Route::middleware(['auth', 'role:staff'])->group(function () {
